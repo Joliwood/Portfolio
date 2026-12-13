@@ -1,10 +1,39 @@
 const MyExperiencesList = [
   {
+    title: "Get & Share - Ingénieur Full Stack",
+    dateStartMonth: 9,
+    dateStartYear: 2026,
+    dateEndMonth: "now",
+    dateEndYear: "now",
+    descriptions: [
+      "CDI · Lyon, Auvergne-Rhône-Alpes, France · Hybride",
+      "Plateforme SaaS de gestion de patrimoine immobilier (monorepo Nx : Angular et NestJS).",
+      "- Développement de fonctionnalités de bout en bout, de la base de données à l'interface, sur le module Diagnostics de la Conformité : modèle de données, moteur de statuts et écrans d'administration.\n- Sécurisation des routes de l'API (contrôle des identifiants, droits par profil, accès par patrimoine).\n- Rédaction de tests unitaires et de tests d'intégration sur base réelle.\n- Participation aux revues de code et au suivi des tickets en équipe.",
+    ],
+    projectCreated: [
+      {
+        title: "Site officiel de Get & Share",
+        link: "https://www.get-and-share.com/",
+      },
+    ],
+    stacks: [
+      "Angular",
+      "TypeScript",
+      "NgRx",
+      "AG Grid",
+      "NestJS",
+      "Sequelize",
+      "MySQL",
+      "Nx",
+      "Jest",
+    ],
+  },
+  {
     title: "Agrisight - Développeur Full Stack",
     dateStartMonth: 11,
     dateStartYear: 2023,
-    dateEndMonth: "now",
-    dateEndYear: "now",
+    dateEndMonth: 7,
+    dateEndYear: 2026,
     descriptions: [
       "Développement et conception d'architecture au sein de Agrisight / Javelot, dans une organisation en Squads / Feature Teams.",
 
@@ -27,6 +56,7 @@ const MyExperiencesList = [
       "Node",
       "GraphQL",
       "React",
+      "AG Grid",
       "MongoDB",
       "Vite",
       "Storybook",

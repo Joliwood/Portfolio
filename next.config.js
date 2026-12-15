@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  logging: {
+    incomingRequests: { ignore: [/^\/api\/v1\/health\/?(?:\?|$)/] },
+  },
   outputFileTracingRoot: process.cwd(),
 
   // Next.js 15 Optimization

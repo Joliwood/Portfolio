@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { FiCheck, FiChevronDown, FiLayers, FiRotateCcw } from "react-icons/fi";
 import Image from "next/image";
 
 import { MyProjectsData } from "../data";
@@ -46,22 +47,28 @@ const technologyOptions = Array.from(
 
 const MyProjects = () => {
   const [statusFilter, setStatusFilter] = useState("");
-  const [technologyFilter, setTechnologyFilter] = useState("");
+  const [technologies, setTechnologies] = useState<string[]>([]);
   const [selectedProject, setSelectedProject] = useState<ProjectType | null>(
     null,
   );
   const [showModal, setShowModal] = useState(false);
-  const hasFilters = statusFilter !== "" || technologyFilter !== "";
-  const visibleProjects = reversedProjectsList.filter(
-    (project) =>
-      (!statusFilter || project.state === statusFilter) &&
-      (!technologyFilter || project.stacks.includes(technologyFilter)),
+  const hasFilters = statusFilter !== "" || technologies.length > 0;
+  const statusProjects = reversedProjectsList.filter(
+    (project) => !statusFilter || project.state === statusFilter,
   );
+  const visibleProjects = statusProjects.filter((project) =>
+    technologies.every((id) => project.stacks.includes(id)),
+  );
+  const technologyCounts = technologyOptions.map(({ id, name }) => ({
+    id,
+    name,
+    count: visibleProjects.filter((project) => project.stacks.includes(id)).length,
+  }));
   const projectCount = visibleProjects.length;
 
   const resetFilters = () => {
     setStatusFilter("");
-    setTechnologyFilter("");
+    setTechnologies([]);
   };
 
   const openModal = (project: ProjectType) => {
@@ -102,50 +109,106 @@ const MyProjects = () => {
           role="group"
           aria-label="Filtres des projets"
         >
-          <label className={myProjectsStyles.projectFilter}>
-            Statut
-            <select
-              value={statusFilter}
-              onChange={(event) => setStatusFilter(event.target.value)}
-            >
-              <option value="">Tous les statuts</option>
-              {Object.entries(projectStates).map(([state, name]) => (
-                <option key={state} value={state}>
-                  {name}
-                </option>
+          <fieldset className={myProjectsStyles.projectFilter}>
+            <legend>Statut</legend>
+            <div className={myProjectsStyles.statusOptions}>
+              {Object.entries({ "": "Tous", ...projectStates }).map(([state, name]) => (
+                <label key={state}>
+                  <input
+                    type="radio"
+                    name="project-status"
+                    value={state}
+                    checked={statusFilter === state}
+                    onChange={() => setStatusFilter(state)}
+                  />
+                  <span>{name}</span>
+                </label>
               ))}
-            </select>
-          </label>
-          <label className={myProjectsStyles.projectFilter}>
-            Technologie
-            <select
-              value={technologyFilter}
-              onChange={(event) => setTechnologyFilter(event.target.value)}
-            >
-              <option value="">Toutes les technologies</option>
-              {technologyOptions.map(({ id, name }) => (
-                <option key={id} value={id}>
-                  {name}
-                </option>
+            </div>
+          </fieldset>
+          <button
+            type="button"
+            className={myProjectsStyles.technologyToggle}
+            popoverTarget="project-technologies"
+            data-active={technologies.length > 0}
+          >
+            <FiLayers aria-hidden="true" />
+            Technologies{technologies.length > 0 && ` (${technologies.length})`}
+            <FiChevronDown aria-hidden="true" />
+          </button>
+          <div
+            id="project-technologies"
+            popover="auto"
+            role="group"
+            aria-label="Technologies"
+            className={myProjectsStyles.technologies}
+          >
+            <div className={myProjectsStyles.technologyGrid}>
+              <button
+                type="button"
+                className={myProjectsStyles.clearTechnologies}
+                onClick={() => setTechnologies([])}
+              >
+                <FiRotateCcw aria-hidden="true" />
+                Toutes les technologies
+                <strong>{statusProjects.length}</strong>
+              </button>
+              {technologyCounts.map(({ id, name, count }) => (
+                <label key={id} title={name}>
+                  <input
+                    type="checkbox"
+                    aria-label={`${name}, ${count} projet${count > 1 ? "s" : ""}`}
+                    checked={technologies.includes(id)}
+                    onChange={(event) => {
+                      const checked = event.target.checked;
+                      setTechnologies((current) =>
+                        checked
+                          ? [...current, id]
+                          : current.filter((value) => value !== id),
+                      );
+                    }}
+                  />
+                  <span data-empty={count === 0}>
+                    <Image
+                      src={`/images/competence/${id}Logo.png`}
+                      alt=""
+                      width={22}
+                      height={22}
+                    />
+                    <strong aria-hidden="true">{count}</strong>
+                    <FiCheck aria-hidden="true" />
+                  </span>
+                </label>
               ))}
-            </select>
-          </label>
+            </div>
+          </div>
           <button
             type="button"
             className={myProjectsStyles.projectFilterReset}
             onClick={resetFilters}
             disabled={!hasFilters}
           >
-            Réinitialiser
+            <FiRotateCcw aria-hidden="true" /> Réinitialiser
           </button>
           <p role="status" className={myProjectsStyles.projectFilterCount}>
-            {projectCount === 0
-              ? "Aucun projet ne correspond à ces filtres."
-              : `${projectCount} ${projectCount === 1 ? "projet" : "projets"}`}
+            {projectCount} {projectCount > 1 ? "projets" : "projet"}
           </p>
         </div>
 
         <div className={myProjectsStyles.myProjectsContainer}>
+          {projectCount === 0 && (
+            <div className={myProjectsStyles.emptyProjects}>
+              <p>Aucun projet ne correspond à ces filtres.</p>
+              <button
+                type="button"
+                className={myProjectsStyles.projectFilterReset}
+                onClick={statusProjects.length ? () => setTechnologies([]) : resetFilters}
+              >
+                <FiRotateCcw aria-hidden="true" />
+                {statusProjects.length ? "Effacer les technologies" : "Réinitialiser les filtres"}
+              </button>
+            </div>
+          )}
           {visibleProjects.map((data) => (
             <div key={data.title} data-aos="fade-up">
               <article className={myProjectsStyles.myProjectIndividualContainer}>

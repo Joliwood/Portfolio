@@ -1,3 +1,5 @@
+@use "button-highlight";
+
 .myExperiencesArea {
   display: flex;
   flex-direction: column;
@@ -121,6 +123,8 @@
 
 .myExperiencesLinkButton,
 .stacksToggler {
+  @include button-highlight.hover;
+
   display: inline-flex;
   align-items: center;
   gap: 4px;

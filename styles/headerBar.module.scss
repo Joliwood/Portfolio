@@ -1,3 +1,5 @@
+@use "button-highlight";
+
 .headerBarArea {
   position: fixed;
   inset: 0 0 auto;
@@ -42,6 +44,8 @@
 }
 
 .headerBarButton {
+  @include button-highlight.hover;
+
   display: grid;
   place-items: center;
   box-sizing: border-box;
@@ -74,6 +78,8 @@
 .themeButton,
 .menuButton,
 .returnTopScrollContainer {
+  @include button-highlight.hover;
+
   display: grid;
   place-items: center;
   box-sizing: border-box;
@@ -112,8 +118,9 @@
 .returnTopScrollContainer {
   position: fixed;
   display: none;
-  right: max(20px, 4vw);
-  bottom: max(20px, 4vw);
+  --offset: clamp(20px, 10px + 100vw / 48, 50px);
+  right: var(--offset);
+  bottom: var(--offset);
   z-index: 10;
   box-shadow: var(--theme-shadow);
 }
@@ -133,6 +140,8 @@
 }
 
 .CvDownloadButton {
+  @include button-highlight.button;
+
   display: flex;
   align-items: center;
   min-height: 40px;

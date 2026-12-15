@@ -1,3 +1,5 @@
+@use "button-highlight";
+
 .homeArea {
   --connector-duration: 500ms;
   display: flex;
@@ -86,6 +88,8 @@
   gap: 12px;
 
   > a:has(svg) {
+    @include button-highlight.hover;
+
     display: grid;
     place-items: center;
     width: 44px;

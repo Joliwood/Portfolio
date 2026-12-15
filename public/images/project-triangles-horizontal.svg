@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="triangles" width="132" height="76.21" patternUnits="userSpaceOnUse"
+      patternTransform="scale(1.5)">
+      <path d="M44 0H88L66 38.105Z M88 76.21H132L110 38.105Z" fill-opacity="0.22"/>
+      <path d="M22 38.105H66L44 76.21Z" fill-opacity="0.34"/>
+      <path fill="none" stroke="black" stroke-width="0.667"
+        d="M0 0H132 M0 38.105H132 M0 76.21H132
+           M0 0 22 38.105 44 0 66 38.105 88 0 110 38.105 132 0
+           M0 76.21 22 38.105 44 76.21 66 38.105 88 76.21 110 38.105 132 76.21"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#triangles)"/>
+</svg>

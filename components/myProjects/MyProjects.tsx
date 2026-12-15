@@ -4,44 +4,20 @@ import Image from "next/image";
 
 import { MyProjectsData } from "../data";
 
+import { projectStates, technologyLabel } from "./projectLabels";
+import TechnologyIcon from "./TechnologyIcon";
 import DetailsProject from "./DetailsProject";
 
 import { myProjectsStyles } from "#styles";
 import { type ProjectType } from "#types";
 
 const reversedProjectsList = [...MyProjectsData].reverse();
-const projectStates: Record<ProjectType["state"], string> = {
-  WIP: "En cours",
-  DONE: "Terminé",
-  DEPRECATED: "Déprécié",
-};
-
-const technologyNames: Partial<Record<string, string>> = {
-  affinityDesigner: "Affinity Designer",
-  api: "API",
-  appolo: "Apollo",
-  daisyui: "daisyUI",
-  ejs: "EJS",
-  graphql: "GraphQL",
-  i18next: "i18next",
-  materialui: "Material UI",
-  mongodb: "MongoDB",
-  next: "Next.js",
-  node: "Node.js",
-  psql: "PostgreSQL",
-  shadncui: "shadcn/ui",
-  socketIo: "Socket.IO",
-  sql: "SQL",
-  styledcomponents: "styled-components",
-  tailwindcss: "Tailwind CSS",
-  typescript: "TypeScript",
-};
 
 const technologyOptions = Array.from(
   new Set(MyProjectsData.flatMap((project) => project.stacks)),
   (id) => ({
     id,
-    name: technologyNames[id] ?? id.charAt(0).toUpperCase() + id.slice(1),
+    name: technologyLabel(id),
   }),
 ).sort((a, b) => a.name.localeCompare(b.name, "fr"));
 
@@ -88,7 +64,7 @@ const MyProjects = () => {
     return (
       <DetailsProject
         closeModal={closeModal}
-        imageUrl={selectedProject.gif ?? selectedProject.img}
+        imageUrl={selectedProject.preview ?? selectedProject.img}
         selectedProject={selectedProject}
         showModal={showModal}
       />
@@ -143,16 +119,16 @@ const MyProjects = () => {
             aria-label="Technologies"
             className={myProjectsStyles.technologies}
           >
+            <button
+              type="button"
+              className={myProjectsStyles.clearTechnologies}
+              onClick={() => setTechnologies([])}
+            >
+              <FiRotateCcw aria-hidden="true" />
+              Toutes les technologies
+              <strong>{statusProjects.length}</strong>
+            </button>
             <div className={myProjectsStyles.technologyGrid}>
-              <button
-                type="button"
-                className={myProjectsStyles.clearTechnologies}
-                onClick={() => setTechnologies([])}
-              >
-                <FiRotateCcw aria-hidden="true" />
-                Toutes les technologies
-                <strong>{statusProjects.length}</strong>
-              </button>
               {technologyCounts.map(({ id, name, count }) => (
                 <label key={id} title={name}>
                   <input
@@ -169,12 +145,7 @@ const MyProjects = () => {
                     }}
                   />
                   <span data-empty={count === 0}>
-                    <Image
-                      src={`/images/competence/${id}Logo.png`}
-                      alt=""
-                      width={22}
-                      height={22}
-                    />
+                    <TechnologyIcon id={id} size={22} />
                     <strong aria-hidden="true">{count}</strong>
                     <FiCheck aria-hidden="true" />
                   </span>
@@ -256,13 +227,7 @@ const MyProjects = () => {
                   >
                     {data.stacks.map((stack) => (
                       <li key={stack}>
-                        <Image
-                          src={`/images/competence/${stack}Logo.png`}
-                          alt={stack}
-                          title={stack}
-                          width={16}
-                          height={16}
-                        />
+                        <TechnologyIcon id={stack} size={16} labelled />
                       </li>
                     ))}
                   </ul>

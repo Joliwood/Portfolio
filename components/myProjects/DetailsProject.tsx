@@ -1,10 +1,13 @@
-import React from "react";
-import { Button, Modal } from "react-bootstrap";
+import React, { useState } from "react";
+import { Modal } from "react-bootstrap";
 import Image from "next/image";
+import { FiArrowLeft, FiX } from "react-icons/fi";
 
+import TechnologyIcon from "./TechnologyIcon";
 import ProjectLink from "./ProjectButtonLink";
+import { projectStates, technologyLabel } from "./projectLabels";
 
-import { myProjectsStyles } from "#styles";
+import { myProjectsStyles as styles } from "#styles";
 import { type ProjectType } from "#types";
 
 type Props = {
@@ -14,95 +17,129 @@ type Props = {
   showModal: boolean;
 };
 
-const DetailsProject = (props: Props) => {
-  const { closeModal, imageUrl, selectedProject, showModal } = props;
-
-  const { stacks } = selectedProject;
+const ProjectPreview = ({ src, fallback, alt }: {
+  src: string;
+  fallback: string;
+  alt: string;
+}) => {
+  const [status, setStatus] = useState<"loading" | "ready" | "fallback">(
+    /\.gif(?:[?#]|$)/i.test(src) ? "loading" : "ready",
+  );
 
   return (
-    <Modal
-      className={myProjectsStyles.detailsProjectContainer}
-      show={showModal}
-      onHide={closeModal}
-      aria-labelledby="project-details-title"
-    >
-      <h3 id="project-details-title">{selectedProject.title}</h3>
+    <div className={styles.dialogPreview}>
       <Image
-        src={imageUrl}
-        alt={selectedProject.title}
-        title={selectedProject.title}
-        width={500}
-        height={500}
+        src={status === "fallback" ? fallback : src}
+        alt={alt}
+        fill
         unoptimized
+        loading="eager"
+        onLoad={() => setStatus((current) => current === "loading" ? "ready" : current)}
+        onError={() => setStatus("fallback")}
       />
-
-      <div className={myProjectsStyles.detailsProjectSeparationLine}>
-        {selectedProject.descriptions.map((description) => (
-          <p key={description}>{description}</p>
-        ))}
-      </div>
-
-      <h4>Récapitulatif des compétences utilisées pour ce projet : </h4>
-      <div
-        className={`${myProjectsStyles.detailsProjectStacksContainer} ${myProjectsStyles.detailsProjectSeparationLine}`}
-      >
-        {stacks.map((stack, index) => (
-          <div key={index}>
-            <Image
-              src={`/images/competence/${stack}Logo.png`}
-              alt={stack}
-              title={stack}
-              width={35}
-              height={35}
-              unoptimized
-            />
-            <p>{stack}</p>
-          </div>
-        ))}
-      </div>
-      <div className={myProjectsStyles.detailsProjectLinksContainer}>
-        {selectedProject.github &&
-          (selectedProject.github === "Non disponible" ? (
-            <h4 className="disabledButton">Github privé</h4>
-          ) : (
-            <a
-              href={selectedProject.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <h4>Voir le Github</h4>
-            </a>
-          ))}
-        {selectedProject.githubs &&
-          selectedProject.githubs.map((github) =>
-            github.link === "Non disponible" ? (
-              <h4 className="disabledButton" key={github.title}>
-                Github privé
-              </h4>
-            ) : (
-              <a
-                href={github.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                key={github.title}
-              >
-                <h4>{github.title}</h4>
-              </a>
-            ),
-          )}
-        <ProjectLink selectedProject={selectedProject} />
-        <button type="button" onClick={closeModal}>
-          <h4>Retourner aux projets</h4>
-        </button>
-      </div>
-      <Button
-        className={myProjectsStyles.detailsProjectCloseModalButton}
-        onClick={closeModal}
-      >
-        X
-      </Button>
-    </Modal>
+      {status === "loading" && (
+        <div className={styles.previewLoader} role="status">
+          Chargement de la présentation...
+        </div>
+      )}
+    </div>
   );
 };
+
+const ProjectStack = ({ stacks }: { stacks: string[] }) => {
+  if (!stacks.length) return null;
+
+  return (
+    <section className={styles.dialogStack}>
+      <h4>Technologies</h4>
+      <ul>
+        {stacks.map((stack) => (
+          <li key={stack}>
+            <TechnologyIcon id={stack} size={18} />
+            {technologyLabel(stack)}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
+const DetailsProject = ({
+  closeModal,
+  imageUrl,
+  selectedProject: project,
+  showModal,
+}: Props) => (
+  <Modal
+    className={styles.detailsProjectContainer}
+    dialogClassName={styles.projectDialog}
+    contentClassName={styles.dialogContent}
+    show={showModal}
+    onHide={closeModal}
+    aria-labelledby="project-details-title"
+  >
+    <header className={styles.dialogHeader}>
+      <div>
+        <h3 id="project-details-title">{project.title}</h3>
+        <span data-state={project.state}>{projectStates[project.state]}</span>
+      </div>
+      <button type="button" aria-label="Fermer les détails" onClick={closeModal}>
+        <FiX aria-hidden="true" size={21} />
+      </button>
+    </header>
+
+    <div className={styles.dialogBody}>
+      <ProjectPreview
+        key={imageUrl}
+        src={imageUrl}
+        fallback={project.img}
+        alt={project.imgTag}
+      />
+      <div
+        className={styles.dialogDescription}
+        role="region"
+        aria-label="Description du projet"
+        tabIndex={0}
+      >
+        <p>{project.summary}</p>
+        {project.descriptions.map((description) => (
+          <p key={description}>{description}</p>
+        ))}
+        {project.legacy && (
+          <details className={styles.legacyProject}>
+            <summary>Version d’origine</summary>
+            <p>{project.legacy.description}</p>
+            <Image
+              className={styles.dialogPreview}
+              src={project.legacy.img}
+              alt={`Première version de ${project.title}`}
+              width={500}
+              height={300}
+              unoptimized
+            />
+            <ProjectStack stacks={project.legacy.stacks} />
+            <div>
+              <a href={project.legacy.link} target="_blank" rel="noopener noreferrer">
+                Ancien site ↗
+              </a>
+              <a href={project.legacy.github} target="_blank" rel="noopener noreferrer">
+                GitHub d’origine ↗
+              </a>
+            </div>
+          </details>
+        )}
+      </div>
+
+      <ProjectStack stacks={project.stacks} />
+    </div>
+
+    <footer className={styles.dialogFooter}>
+      <button type="button" onClick={closeModal}>
+        <FiArrowLeft aria-hidden="true" /> Retour aux projets
+      </button>
+      <ProjectLink selectedProject={project} />
+    </footer>
+  </Modal>
+);
 
 export default DetailsProject;

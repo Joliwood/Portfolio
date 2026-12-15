@@ -16,9 +16,17 @@ export type ProjectType = {
   summary: string;
   descriptions: string[];
   link: string | null;
+  siteOffline?: boolean;
+  legacy?: {
+    stacks: string[];
+    img: string;
+    description: string;
+    link: string;
+    github: string;
+  };
   github?: string;
   githubs?: { title: string; link: string }[];
-  gif?: string;
+  preview?: string;
   stacks: string[];
   state: "DEPRECATED" | "WIP" | "DONE";
 };

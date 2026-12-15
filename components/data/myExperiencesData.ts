@@ -151,12 +151,7 @@ const MyExperiencesList = [
 
       "Gestion de Projet & Méthodologie :\n- Analyse du besoin initial, étude de faisabilité technique et chiffrage du projet.\n- Traduction du cahier des charges en spécifications techniques et architecture front-end.\n- Pilotage du développement et livraisons itératives en méthodologie Agile.",
     ],
-    projectCreated: [
-      {
-        title: "Site Agartha",
-        link: "https://agartha.ch",
-      },
-    ],
+    projectCreated: [],
     stacks: [
       "React",
       "Materialui",

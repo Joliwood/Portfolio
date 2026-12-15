@@ -1,17 +1,20 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import Image from "next/image";
 
 import Footer from "../../components/Footer";
+import ThemeButton from "../../components/ThemeButton";
 
-import { homeStyles, contactStyles, myExperiencesStyles } from "#styles";
+import { animationsStyles, homeStyles, contactStyles, myExperiencesStyles } from "#styles";
 
 const Contact = () => {
   // Base64 encoded phone number to prevent scraping by bots
-  const [phone] = useState(() =>
-    typeof window === "undefined" ? "" : atob("MDYgNjQgMzYgMjEgNzk="),
-  );
+  const [phone, setPhone] = useState("");
+
+  useEffect(() => {
+    setPhone(atob("MDYgNjQgMzYgMjEgNzk="));
+  }, []);
 
   return (
     <div className={contactStyles.contactArea}>
@@ -28,11 +31,9 @@ const Contact = () => {
         <div className="separationbar" />
       </div>
 
-      <div className={contactStyles.contactContainer}>
-        <div className={homeStyles.homeDescriptionContainer}>
-          <div
-            className={`${homeStyles.homeDescription} ${contactStyles.descriptionContainer}`}
-          >
+      <div className={`${contactStyles.contactContainer} ${animationsStyles.borderSequence}`}>
+        <div className={`${homeStyles.homeDescriptionContainer} ${animationsStyles.animatedBorderFromMiddleLeft} ${contactStyles.descriptionContainer}`}>
+          <div className={homeStyles.homeDescription}>
             <h1>Guillaume Jolibois</h1>
             <h2>Comment me contacter ?</h2>
 
@@ -53,28 +54,26 @@ const Contact = () => {
             </address>
 
             <div className={homeStyles.homeLogosLinks}>
-              <button
-                type="button"
+              <Link
+                href="/"
                 className={myExperiencesStyles.myExperiencesLinkButton}
               >
-                <Link href="/">
-                  <h4
-                    className={myExperiencesStyles.myExperiencesLinkButtonText}
-                  >
-                    Retourner au site
-                  </h4>
-                </Link>
-              </button>
+                <span className={myExperiencesStyles.myExperiencesLinkButtonText}>
+                  Retourner au site
+                </span>
+              </Link>
+              <ThemeButton />
             </div>
           </div>
         </div>
 
-        <div className={homeStyles.homeLine} />
+        <div className={homeStyles.homeLine} aria-hidden="true" />
 
         <Image
           src="/images/profilePicture.png"
           width={500}
           height={500}
+          sizes="(max-width: 625px) 250px, (max-width: 1000px) 40vw, 400px"
           alt="Photo de profil de Guillaume Jolibois, développeur Full Stack"
           title="profile"
           className={`${homeStyles.homeProfilePicture} ${homeStyles.unselectable}`}

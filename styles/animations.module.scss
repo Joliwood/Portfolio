@@ -5,141 +5,121 @@
   background-repeat: no-repeat;
 }
 
-/* Animations of the burger menu when it is opened */
-
-.headerBarAnimationOn {
-  max-height: 0;
-  animation: 1s burgerMenuOpen forwards;
-
-  > * {
-    opacity: 0;
-    transform: translateX(100%);
-
-    &:nth-child(1) {
-      animation: 0.2s burgerMenuOpen 0s forwards;
-    }
-    &:nth-child(2) {
-      animation: 0.25s burgerMenuOpen 0.1s forwards;
-    }
-    &:nth-child(3) {
-      animation: 0.45s burgerMenuOpen 0.2s forwards;
-    }
-    &:nth-child(4) {
-      animation: 0.55s burgerMenuOpen 0.3s forwards;
-    }
-    &:nth-child(5) {
-      animation: 0.65s burgerMenuOpen 0.4s forwards;
-    }
-    &:nth-child(6) {
-      animation: 0.70s burgerMenuOpen 0.45s forwards;
-    }
-  }
-}
-
-@keyframes burgerMenuOpen {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-    max-height: 100vh;
-  }
-}
-
-/* Animations of the burger menu when it is closed */
-
-.headerBarAnimationOff {
-  display: flex !important;
-  animation: 0.7s burgerMenuClose cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
-
-  > * {
-    &:nth-child(1) {
-      animation: 0.65s burgerMenuItemClose 0.4s forwards;
-    }
-    &:nth-child(2) {
-      animation: 0.55s burgerMenuItemClose 0.35s forwards;
-    }
-    &:nth-child(3) {
-      animation: 0.45s burgerMenuItemClose 0.3s forwards;
-    }
-    &:nth-child(4) {
-      animation: 0.30s burgerMenuItemClose 0.2s forwards;
-    }
-    &:nth-child(5) {
-      animation: 0.25s burgerMenuItemClose 0.1s forwards;
-    }
-    &:nth-child(6) {
-      animation: 0.2s burgerMenuItemClose 0s forwards;
-    }
-  }
-}
-
-@keyframes burgerMenuItemClose {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-}
-
-@keyframes burgerMenuClose {
-  from {
-    max-height: 100vh;
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    max-height: 0;
-  }
-}
-
 .rotate90deg {
   transform: rotate(90deg);
 }
 
-@keyframes rotatingBorder {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
+.favoriteCompetenceItem {
+  position: relative;
+  border-color: var(--theme-special-color);
+  box-shadow: 0 0 0 3px var(--theme-semi-special-color);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: inherit;
+    background: conic-gradient(
+      transparent 35%,
+      var(--theme-special-color) 60%,
+      var(--theme-special-enhanced-color) 73%,
+      transparent 88%
+    );
+    mask-image: radial-gradient(
+      circle closest-side,
+      transparent calc(100% - 6px),
+      black calc(100% - 3px),
+      transparent 100%
+    );
+    pointer-events: none;
+    animation: rotateFavoriteCompetenceBorder 1.5s linear infinite;
   }
 }
 
-.favoriteCompetenceItem {
+@keyframes rotateFavoriteCompetenceBorder {
+  to { transform: rotate(1turn); }
+}
+
+.borderSequence {
+  --border-draw-duration: 1.5s;
+  --border-draw-delay: 0.35s;
+  --connector-delay: calc(var(--border-draw-delay) + var(--border-draw-duration));
+}
+
+.animatedBorderFromMiddleLeft {
   position: relative;
-  
-  &::before {
-    filter: blur(5.5px) brightness(1.5);
-    content: '';
+
+  &::after {
+    --border-reach: var(--animated-border-reach, var(--theme-radius));
+    --border-stroke: linear-gradient(var(--theme-special-color), var(--theme-special-color));
+    content: "";
     position: absolute;
-    top: -1px;
-    left: -1px;
-    right: -1px;
-    bottom: -1px;
-    border-radius: 50%;
-    background: conic-gradient(
-      from 0deg,
-      transparent,
-      transparent,
-      var(--theme-special-enhanced-color),
-      var(--theme-semi-dark-color),
-      transparent,
-      transparent,
-    );
-    animation: rotatingBorder 1.5s linear infinite;
-    z-index: -1;
-    mask: radial-gradient(circle, transparent calc(74% - 5px), black calc(74% - 5px));
-    -webkit-mask: radial-gradient(circle, transparent calc(74% - 5px), black calc(74% - 5px));
-    
-    /* Glow effect */
-    box-shadow: 
-      0 0 1px var(--theme-special-enhanced-color),
-      0 0 1px var(--theme-semi-dark-color),
-      0 0 2px rgba(255,255,255,0.2);
+    inset: var(--animated-border-inset, 0);
+    padding: 1px;
+    border-radius: inherit;
+    background-image: var(--border-stroke), var(--border-stroke), var(--border-stroke), var(--border-stroke), var(--border-stroke);
+    background-position:
+      left center,
+      left var(--border-reach) top 0,
+      left var(--border-reach) bottom 0,
+      right 0 top var(--border-reach),
+      right 0 bottom var(--border-reach);
+    background-repeat: no-repeat;
+    mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: drawBorderFromMiddleLeft var(--border-draw-duration) linear var(--border-draw-delay) both;
+  }
+}
+
+@keyframes drawBorderFromMiddleLeft {
+  0% {
+    animation-timing-function: cubic-bezier(0.42, 0, 0.65, 0.65);
+    background-size:
+      var(--border-reach) 0,
+      0 var(--border-reach),
+      0 var(--border-reach),
+      var(--border-reach) 0,
+      var(--border-reach) 0;
+  }
+
+  25% {
+    background-size:
+      var(--border-reach) 100%,
+      0 var(--border-reach),
+      0 var(--border-reach),
+      var(--border-reach) 0,
+      var(--border-reach) 0;
+  }
+
+  75% {
+    animation-timing-function: cubic-bezier(0.35, 0.35, 0.58, 1);
+    background-size:
+      var(--border-reach) 100%,
+      calc(100% - var(--border-reach)) var(--border-reach),
+      calc(100% - var(--border-reach)) var(--border-reach),
+      var(--border-reach) 0,
+      var(--border-reach) 0;
+  }
+
+  100% {
+    background-size:
+      var(--border-reach) 100%,
+      calc(100% - var(--border-reach)) var(--border-reach),
+      calc(100% - var(--border-reach)) var(--border-reach),
+      var(--border-reach) calc(50% - var(--border-reach)),
+      var(--border-reach) calc(50% - var(--border-reach));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favoriteCompetenceItem::before {
+    animation: none;
+  }
+
+  .animatedBorderFromMiddleLeft::after {
+    animation: none;
+    background-position: center;
+    background-size: 100% 100%;
   }
 }

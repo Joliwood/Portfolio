@@ -13,6 +13,7 @@ export type ProjectType = {
   title: string;
   img: string;
   imgTag: string;
+  summary: string;
   descriptions: string[];
   link: string | null;
   github?: string;

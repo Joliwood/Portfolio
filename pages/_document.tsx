@@ -1,6 +1,15 @@
 import React, { type JSX } from "react";
 import { Html, Head, Main, NextScript } from "next/document";
 
+import { themeStorageKey } from "../utils/theme";
+
+const restoreTheme = `
+  try {
+    const theme = localStorage.getItem(${JSON.stringify(themeStorageKey)});
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  } catch {}
+`;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -54,7 +63,7 @@ const Document = (): JSX.Element => {
   return (
     <Html lang="fr">
       <Head>
-        <meta name="theme-color" content="#000000" />
+        <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
         <link rel="icon" type="image/png" sizes="192x192" href="/logo192.png" />
         <link rel="apple-touch-icon" href="/logo192.png" />
         <link rel="icon" type="image/png" sizes="512" href="/logo512.png" />

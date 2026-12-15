@@ -7,43 +7,56 @@
 }
 
 .apparitionContainer {
-  margin: auto;
+  --competence-background-origin: 100% 100%;
+  width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
+
+  &:nth-child(even) {
+    --competence-background-origin: 0% 0%;
+  }
 }
 
 .competencesContainer {
   position: relative;
-  width: 80vw;
-  min-width: 700px;
-  max-width: 1200px;
+  width: min(80vw, 1200px);
   display: flex;
   flex-direction: column;
-
-  @media screen and (max-width: 1399px) {
-    min-width: unset;
-  }
-
-  @media screen and (max-width: 768px) {
-    width: 85vw;
-  }
 }
 
 .individualCompetenceBlock {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  width: auto;
-  margin: auto;
+  box-sizing: border-box;
+  max-width: 100%;
   padding-top: 20px;
-  background: radial-gradient(
-    var(--theme-dark-color),
-    var(--theme-semi-dark-color)
-  );
-  box-shadow: 0 20px 25px -5px rgba(90, 90, 90, 0.1),
-    0 8px 10px -6px rgba(110, 110, 110, 0.1);
+  background: var(--theme-dark-color);
+  box-shadow: var(--theme-shadow);
   border: 1px solid var(--theme-special-color);
-  border-radius: 30px;
+  border-radius: var(--theme-radius);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      repeating-linear-gradient(
+        135deg,
+        var(--theme-border-strong) 0 1px,
+        transparent 1px 18px,
+        var(--theme-halo) 18px 19px,
+        transparent 19px 36px
+      ),
+      radial-gradient(ellipse at var(--competence-background-origin), var(--theme-halo), transparent 68%);
+    mask-image: radial-gradient(ellipse at var(--competence-background-origin), black 12%, transparent 64%);
+    opacity: 0.46;
+    pointer-events: none;
+  }
 
   > div {
     display: flex;
@@ -67,24 +80,20 @@
 }
 
 .ensembleCompetencesTitle {
-  color: var(--theme-special-enhanced-color);
-  font-weight: bold;
-  padding: 0 10px;
+  color: var(--theme-accent-text);
+  font-weight: 600;
+  text-align: center;
+  padding-inline: 10px;
 }
 
 .competenceLogoContainer {
-  background: radial-gradient(
-    var(--theme-semi-special-color),
-    var(--theme-dark-color)
-  );
+  background: var(--theme-semi-dark-color);
   width: 100px;
   height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
-  border: 2px solid var(--theme-semi-dark-color);
-  filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+  border: 1px solid var(--theme-border);
   box-sizing: border-box;
 
   > img {
@@ -111,10 +120,12 @@
 }
 
 @media screen and (max-width: 768px) {
-  .individualCompetenceBlock {
-    > div {
-      gap: 2rem 2rem;
-      padding: 20px 10px 20px 10px;
-    }
+  .competencesContainer {
+    width: 85vw;
+  }
+
+  .individualCompetenceBlock > div {
+    gap: 2rem;
+    padding: 20px 10px;
   }
 }

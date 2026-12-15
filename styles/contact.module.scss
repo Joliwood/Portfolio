@@ -1,20 +1,19 @@
 .contactArea {
   display: flex;
-  min-height: calc(100vh - 50px);
+  min-height: 100svh;
   flex-direction: column;
   align-items: center;
-  margin: 50px 5vw auto 5vw;
+  padding-top: 50px;
+  box-sizing: border-box;
   gap: 50px;
 }
 
 .contactContainer {
-  position: relative;
-  gap: 0;
-  width: fit-content;
-  height: auto;
   display: flex;
   justify-content: center;
   align-items: center;
+  width: fit-content;
+  max-width: 100%;
   margin-top: 100px;
 }
 
@@ -23,23 +22,39 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
-}
+  min-width: 0;
+  overflow-wrap: anywhere;
 
-.phoneNumber {
-  font-size: 1.4rem;
-  font-weight: bold;
-}
+  p {
+    text-align: left;
+    text-align-last: auto;
+  }
 
-.descriptionContainer {
-  align-items: flex-start;
-  width: auto;
+  a > p {
+    color: var(--theme-accent-text);
+  }
 
-  > h1 {
-    width: min-content;
+  a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--theme-special-color);
+    text-underline-offset: 3px;
   }
 }
 
-@media screen and (max-width: 900px) {
+.phoneNumber {
+  font-size: 1.08rem;
+  color: var(--theme-muted-color);
+}
+
+.contactContainer > .descriptionContainer {
+  width: fit-content;
+
+  h1 {
+    max-width: 10ch;
+  }
+}
+
+@media (max-width: 900px) {
   .contactContainer {
     flex-direction: column-reverse;
     margin-top: 10px;

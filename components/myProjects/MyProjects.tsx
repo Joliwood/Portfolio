@@ -4,12 +4,16 @@ import Image from "next/image";
 import { MyProjectsData } from "../data";
 
 import DetailsProject from "./DetailsProject";
-import ProjectLink from "./ProjectButtonLink";
 
 import { myProjectsStyles } from "#styles";
 import { type ProjectType } from "#types";
 
-const reversedProjectsList = MyProjectsData.reverse();
+const reversedProjectsList = [...MyProjectsData].reverse();
+const projectStates: Record<ProjectType["state"], string> = {
+  DEPRECATED: "Déprécié",
+  WIP: "En cours",
+  DONE: "Terminé",
+};
 
 const MyProjects = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectType | null>(
@@ -52,85 +56,63 @@ const MyProjects = () => {
       <div className={myProjectsStyles.myProjectsContainer}>
         {reversedProjectsList.map((data) => (
           <div key={data.title} data-aos="fade-up">
-            <div
-              className={myProjectsStyles.myProjectIndividualContainer}
-              style={{ position: "relative", overflow: "hidden" }}
-            >
-              {data.state === "DEPRECATED" && (
-                <div className={myProjectsStyles.deprecatedBanner}>
-                  <span className={myProjectsStyles.deprecatedText}>
-                    Déprécié
-                  </span>
+            <article className={myProjectsStyles.myProjectIndividualContainer}>
+              <Image
+                src={data.img}
+                alt={data.imgTag}
+                title={data.imgTag}
+                width={500}
+                height={500}
+                sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(50vw - 28px), (max-width: 1132px) calc(33.33vw - 27px), 351px"
+                className={myProjectsStyles.myProjectsPicture}
+              />
+              <div className={myProjectsStyles.projectCardBody}>
+                <div>
+                  <div className={myProjectsStyles.projectCardHeading}>
+                    <h3 className={myProjectsStyles.myProjectsTitle}>
+                      {data.title}
+                    </h3>
+                    <span
+                      className={myProjectsStyles.projectState}
+                      data-state={data.state}
+                    >
+                      {projectStates[data.state]}
+                    </span>
+                  </div>
+                  <p className={myProjectsStyles.projectSummary}>
+                    {data.summary}
+                  </p>
                 </div>
-              )}
-
-              <div>
-                <Image
-                  src={data.img}
-                  alt={data.imgTag}
-                  title={data.imgTag}
-                  width={500}
-                  height={500}
-                  className={myProjectsStyles.myProjectsPicture}
-                />
-
-                <div className={myProjectsStyles.projectGithubButtons}>
-                  {data.github &&
-                    (data.github === "Non disponible" ? (
-                      <h4 className="disabledButton">Github privé</h4>
-                    ) : (
-                      <a
-                        href={data.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <h4>Voir le Github</h4>
-                      </a>
-                    ))}
-                  {data.githubs &&
-                    data.githubs.map((github, index) =>
-                      github.link === "Non disponible" ? (
-                        <h4
-                          className="disabledButton"
-                          key={`${github.title}-${index}`}
-                        >
-                          Github privé
-                        </h4>
-                      ) : (
-                        <a
-                          href={github.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          key={`${github.title}-${index}`}
-                        >
-                          <h4>{github.title}</h4>
-                        </a>
-                      ),
-                    )}
-                  <ProjectLink selectedProject={data} />
-                  <button onClick={() => openModal(data)}>
-                    <h4>Détails</h4>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className={myProjectsStyles.projectDetailsButton}
+                  aria-label={`Détails de ${data.title}`}
+                  aria-haspopup="dialog"
+                  onClick={() => openModal(data)}
+                >
+                  Détails <span aria-hidden="true">↗</span>
+                </button>
               </div>
-              <div>
-                <h3 className={myProjectsStyles.myProjectsTitle}>
-                  {data.title}
-                </h3>
-                <div className={myProjectsStyles.myProjectStacksContainer}>
+              {data.stacks.length > 0 && (
+                <ul
+                  className={myProjectsStyles.myProjectStacksContainer}
+                  aria-label="Technologies du projet"
+                  tabIndex={0}
+                >
                   {data.stacks.map((stack) => (
-                    <Image
-                      src={`/images/competence/${stack}Logo.png`}
-                      alt={stack}
-                      title={stack}
-                      width={35}
-                      height={35}
-                      key={stack}
-                    />
+                    <li key={stack}>
+                      <Image
+                        src={`/images/competence/${stack}Logo.png`}
+                        alt={stack}
+                        title={stack}
+                        width={16}
+                        height={16}
+                      />
+                    </li>
                   ))}
-                </div>
-              </div>
-            </div>
+                </ul>
+              )}
+            </article>
           </div>
         ))}
       </div>

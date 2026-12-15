@@ -1,163 +1,142 @@
 .homeArea {
-  position: relative;
+  --connector-duration: 500ms;
   display: flex;
   width: fit-content;
-  gap: 0;
+  max-width: 100%;
   justify-content: center;
   align-items: center;
-  margin: 250px auto 200px auto;
-  height: auto;
-
-  @media screen and (max-width: 900px) {
-    flex-direction: column-reverse;
-    margin-top: 170px;
-    margin-bottom: 100px;
-  }
+  margin: 220px auto 200px;
 }
 
 .homeDescriptionContainer {
-  width: auto;
-  margin: 0 auto;
-  padding: 1px;
-  background-image: var(--theme-color-B64);
-  background-repeat: no-repeat;
-  background-size: 0 0, 0 0, 0% 0;
-  animation: 2s drawBorderFromLeft 0.5s forwards;
-  border-radius: 20px;
+  min-width: 0;
+  width: clamp(342px, calc(25vw + 42px), 442px);
+  max-width: 90vw;
+  border-radius: var(--theme-radius);
 }
 
 .homeDescription {
-  position: relative;
   display: flex;
-  width: 25vw;
-  min-width: 300px;
-  max-width: 400px;
   flex-direction: column;
-  gap: 30px;
   align-items: flex-start;
-  justify-content: center;
-  background: radial-gradient(
-    var(--theme-dark-color),
-    var(--theme-semi-dark-color)
-  );
-  border-radius: 20px;
-  box-shadow: 0 20px 25px -5px rgba(90, 90, 90, 0.1),
-    0 8px 10px -6px hsla(0, 0%, 43%, 0.1);
+  gap: 20px;
   padding: 20px;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius);
+  background: var(--theme-panel-halo), var(--theme-dark-color);
+  box-shadow: var(--theme-shadow);
 
-  & * {
+  > h1, > h2, > p {
     text-align: left;
-    text-align-last: left;
+    text-align-last: auto;
+  }
+
+  > h1 {
+    font-family: GeneralSans-Variable, sans-serif;
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    font-weight: 650;
+    letter-spacing: -0.065em;
+    color: var(--theme-light-color);
+  }
+
+  > h2 {
+    color: var(--theme-accent-text);
+  }
+
+  > p {
+    max-width: 43ch;
+    color: var(--theme-muted-color);
   }
 }
 
 .homeLine {
-  height: 1px;
+  flex: 0 0 auto;
   width: 10vw;
-  left: 0;
-  position: relative;
-  background-repeat: no-repeat;
-  animation: 1s lineHorizontalGrow 2.5s forwards;
+  height: 1px;
+  background: var(--theme-special-color);
+  transform-origin: left center;
+  animation: growHomeLine var(--connector-duration, 750ms) ease-out var(--connector-delay) both;
+}
+
+@keyframes growHomeLine {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .homeProfilePicture {
+  display: block;
+  flex: 0 0 auto;
+  width: min(clamp(250px, 40vw, 400px), 85vw);
+  height: auto;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  object-fit: cover;
+  border: 1px solid var(--theme-border-strong);
   border-radius: 50%;
-  width: 40vw;
-  height: 100%;
-  max-width: 400px;
-  min-width: 250px;
-  object-fit: contain;
-  border: 2px double var(--theme-special-color);
-  z-index: 1;
+  box-shadow:
+    0 0 0 8px var(--theme-dark-color),
+    0 0 0 9px var(--theme-border),
+    var(--theme-shadow);
 }
 
 .homeLogosLinks {
   display: flex;
-  justify-content: space-around;
-  gap: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  > a:has(svg) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--theme-border-strong);
+    border-radius: 12px;
+    background: var(--theme-dark-color);
+    transition: background-color 180ms, border-color 180ms;
+
+    &:hover {
+      background: var(--theme-semi-special-color);
+      border-color: var(--theme-special-color);
+    }
+
+    > svg {
+      width: 21px;
+      height: 21px;
+    }
+  }
 }
 
-@media screen and (max-width: 900px) {   
+.unselectable {
+  user-select: none;
+}
+
+@media (max-width: 900px) {
+  .homeArea {
+    flex-direction: column-reverse;
+    margin-top: 140px;
+    margin-bottom: 100px;
+  }
+
+  .homeDescriptionContainer {
+    width: min(calc(75vw + 42px), 90vw);
+  }
 
   .homeLine {
     width: 1px;
     height: 70px;
-    animation: 1s lineHorizontalGrow 0.5s forwards;
-  }
-
-  .homeDescriptionContainer {
-    background-color: var(--theme-special-color);
-    background-image: var(--theme-color-B64);
-    background-repeat: no-repeat;
-    background-size: 0 1px, 0 100%, 0% 1px;
-    animation: 2s drawBorderFromTop 1.5s backwards;
-    border-radius: 20px;
-  }
-
-  .homeDescription {
-    width: 75vw;
-    min-width: auto;
-    max-width: unset;
+    transform-origin: center bottom;
+    animation-name: growHomeLineVertical;
   }
 }
 
-/* Animations CSS */
-
-@keyframes drawBorderFromTop {
-  0% {
-    background-size: 0 1px, 0 0, 100% 100%;
-    background-position: top center, top center, bottom center;
-  }
-  20% {
-    background-size: 100% 1px, 100% 0, 100% 100%;
-  }
-  66% {
-    background-size: 100% 1px, 100% 98%, 100% 100%;
-  }
-  100% {
-    background-position: top center, top center, bottom center;
-  }
+@keyframes growHomeLineVertical {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
-@keyframes drawBorderFromLeft {
-  0% {
-    background-size: 1px 0, 0 0, 100% 100%;
-    background-position: center left, top left, center right;
-  }
-  20% {
-    background-size: 1px 100%, 0 100%, 100% 100%;
-    background-position: left left, top left, center right;
-  }
-  66% {
-    background-size: 1px 100%, 98% 100%, 100% 100%;
-    background-position: center left, top left, center right;
-    background-color: var(--theme-special-color);
-  }
-  100% {
-    background-size: 1px 100%, 98% 100%, 100% 1px;
-    background-position: center left, top left, center right;
-    background-color: var(--theme-special-color);
-  }
-}
-
-@keyframes lineVerticalGrow {
-  from {
-    background-size: 1px 0, 0% 0%;
-    background-image: var(--theme-color-B64);
-  }
-  to {
-    background-size: 100% 100%, 100% 100%;
-    background-image: var(--theme-color-B64);
-  }
-}
-
-@keyframes lineHorizontalGrow {
-  from {
-    background-size: 1px 1px, 0% 0%;
-    background-image: var(--theme-color-B64);
-  }
-  to {
-    background-size: 100% 100%, 100% 100%;
-    background-image: var(--theme-color-B64);
+@media (prefers-reduced-motion: reduce) {
+  .homeLine {
+    animation: none;
   }
 }

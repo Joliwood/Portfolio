@@ -24,8 +24,9 @@ const DetailsProject = (props: Props) => {
       className={myProjectsStyles.detailsProjectContainer}
       show={showModal}
       onHide={closeModal}
+      aria-labelledby="project-details-title"
     >
-      <h3>{selectedProject.title}</h3>
+      <h3 id="project-details-title">{selectedProject.title}</h3>
       <Image
         src={imageUrl}
         alt={selectedProject.title}

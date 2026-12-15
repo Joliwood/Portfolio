@@ -21,6 +21,7 @@ const MyProjectsList: ProjectType[] = [
     title: "Clone Netflix",
     img: NetflixProject,
     imgTag: "Netflix project",
+    summary: "Catalogue de films avec données TMDB et liste de favoris partagée.",
     descriptions: [
       "Clone Front de Netflix version Web, en React. Utilisation de l'API de TMDB pour les données. Axios pour les requêtes. Il est possible de créer une liste partagée dans toute l'application grâce à Redux. Jest + Enzyme ont été implantés pour tester quelques composants.",
     ],
@@ -35,6 +36,7 @@ const MyProjectsList: ProjectType[] = [
     title: "Clone Linkedin",
     img: LinkedinProject,
     imgTag: "Linkedin project",
+    summary: "Fil d’actualité avec publications, mentions J’aime et connexion Google.",
     descriptions: [
       "Clone Linkedin version Web, en React. Le côté back-end est géré en No SQL avec Firebase, il gère aussi l'authentification avec Google. On peut ici créer des posts, les voirs, les liker et les supprimer, un poste 'général' sera également visible car créé par l'administrateur, vous pourez le liker mais pas le supprimer. Les designs du site sont gérés avec Styled Components.",
     ],
@@ -47,6 +49,7 @@ const MyProjectsList: ProjectType[] = [
     title: "Agartha",
     img: agarthaProject,
     imgTag: "Agartha",
+    summary: "Site bilingue pour une startup suisse spécialisée dans le Web3.",
     descriptions: [
       "Site client pour une startup Suisse spécialisée dans le web3. Réalisé en React js, avec une gestion de la traduction en 2 langues (français, anglais) avec i18next.",
       "Le design a été fait initialement avec Material UI, puis modifié ultérieurement.",
@@ -61,6 +64,7 @@ const MyProjectsList: ProjectType[] = [
     title: "BackList",
     img: BacklistProject,
     imgTag: "BackList project",
+    summary: "Liste de tâches rendue côté serveur et sauvegardée en session.",
     descriptions: [
       "Application Back-end de type To-do list, gérée avec Node.js + Express. Les rendus html sont dynamiques avec Ejs, chaque modification de la liste génère une requête post pour la mettre à jour dans une session faisant office de Cookie (elle sera stockée pendant 1 heure). Le design est géré avec Tailwindcss.",
     ],
@@ -74,6 +78,7 @@ const MyProjectsList: ProjectType[] = [
     title: "SQL Showcase",
     img: SqlShowcaseProject,
     imgTag: "SQL Showcase",
+    summary: "Interface pour créer, modifier et trier des articles dans PostgreSQL.",
     descriptions: [
       "Application Back-end CRUD créée avec Node.js + Express. Les rendus html sont dynamiques avec Ejs. Vous pourez ici visualiser une base de donnée créée en Postgresql (hébergée sur le cloud Render.com) et intéragir avec, créer des articles, les modifier, les supprimer, réinitialiser la DB si besoin, ou la trier par différents critères. Le design, lui est géré avec Bootstrap.",
     ],
@@ -87,6 +92,7 @@ const MyProjectsList: ProjectType[] = [
     title: "MVC Architecture",
     img: mvcArchitectureProject,
     imgTag: "MVC Architecture",
+    summary: "Application Node.js structurée en MVC avec une base SQL et Sequelize.",
     descriptions: [
       "Application Back-end créée avec Node.js + Express. Les rendus html sont dynamiques avec Ejs. L'entièreté de l'application est faite en POO (Programmation Orientée Objet), avec une architecture MVC (Modèle Vue Contrôleur) et suivant la méthodologie Merise (MCD & MLD). Les échanges avec la DB (hébergée sur le cloud Neon.tech) sont possibles grâce à Sequelize. Les designs sont gérés avec Tailwindcss et DaisyUI.",
     ],
@@ -109,6 +115,7 @@ const MyProjectsList: ProjectType[] = [
     title: "Coffee Time",
     img: coffeeTimeProject,
     imgTag: "Coffee Time",
+    summary: "Suivi de la caféine consommée selon les cafés sélectionnés.",
     descriptions: [
       "Application Front créée avec React 18 + Typescript + Webpack 5 + Babel. Sur ce site, vous aurez la possibilité de prendre différents types de café qui vous apporteront des quantité de caféine différentes, elles viendront remplir votre jauge d'énergie (gérée avec Redux).",
 
@@ -131,6 +138,7 @@ const MyProjectsList: ProjectType[] = [
     title: "REST API Tournament",
     img: restApiTournamentProject,
     imgTag: "REST API Tournament",
+    summary: "API REST en TypeScript pour gérer les données de tournois.",
     descriptions: [
       'CRUD REST API qui fonctionne avec typescript. La base de données est la même que celle du projet appelé "MVC-Architecture". Il suit également cette architecture. La liste des requêtes disponibles sont sur le readme Github. API hébergée sur Railway.app',
     ],
@@ -143,6 +151,7 @@ const MyProjectsList: ProjectType[] = [
     title: "Cinochar",
     img: cinocharProject,
     imgTag: "Cinochar",
+    summary: "Jeu multijoueur où il faut reconnaître un film à partir d’une image.",
     descriptions: [
       "Une application de type jeu en ligne, où on doit trouver le titre du film en fonction d'une fraction d'image du film, zoommée.",
 
@@ -173,6 +182,7 @@ const MyProjectsList: ProjectType[] = [
     title: "O'sport",
     img: osportProject,
     imgTag: "O'sport",
+    summary: "Organisation de matchs entre amis avec répartition automatique des équipes.",
     descriptions: [
       "Application pour jouer ou participer à des événements sportifs entre amis.",
 
@@ -214,6 +224,7 @@ const MyProjectsList: ProjectType[] = [
     title: "Soundy",
     img: soundyProject,
     imgTag: "Soundy",
+    summary: "Plateforme pour écouter et partager ses créations musicales.",
     descriptions: [
       "Soundy est une application de type SAAS pour les passionnés de musique ! On peut écouter et partager ses propres créations musicales",
       "L'application comprend deux repos Github, Lyric-library pour le back-end et Soundy pour le front-end. Tout a été mis en place pour avoir une scalabilité optimale.",
@@ -249,6 +260,7 @@ const MyProjectsList: ProjectType[] = [
     title: "Solo dev SAAS template",
     img: soloDevSaasTemplateProject,
     imgTag: "Solo dev SAAS template",
+    summary: "Monorepo TypeScript full stack pour démarrer un SaaS en solo.",
     descriptions: [
       "Ce modèle est une préférence subjective pour un monorepo complet, full stack typescript, l'objectif principal est de configurer tous les technos pour profiter du codage de votre propre SAAS en tant que développeur solo.",
     ],
@@ -271,6 +283,7 @@ const MyProjectsList: ProjectType[] = [
     title: "Guild Simulator",
     img: guild_simulator,
     imgTag: "Guild Simulator image",
+    summary: "Jeu de stratégie 4X en 3D autour de la gestion d’une guilde.",
     descriptions: [
       "Jeu développé en Rust avec le moteur Bevy.",
       "Projet démarré en juin 2024, de type stratégie 4X en 3D avec Blender.",

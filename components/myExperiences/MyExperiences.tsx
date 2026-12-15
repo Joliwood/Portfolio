@@ -67,11 +67,9 @@ const MyExperiences = () => {
               <div
                 className={myExperiencesStyles.myExperiencesDescriptionContainer}
               >
-                <div className={myExperiencesStyles.myExperiencesTitleEnsemble}>
-                  <h3 className={myExperiencesStyles.myExperiencesTitle}>
-                    {experience.title}
-                  </h3>
-                </div>
+                <h3 className={myExperiencesStyles.myExperiencesTitle}>
+                  {experience.title}
+                </h3>
 
                 <p>
                   Début : {experience.dateStartMonth}/{experience.dateStartYear}
@@ -135,7 +133,7 @@ const MyExperiences = () => {
                     >
                       <SimpleArray />
                     </div>
-                    <p style={{ marginLeft: "5px" }}>
+                    <p>
                       {stacksVisibility[index] ? "Masquer la stack" : "Voir la stack"}
                     </p>
                   </button>

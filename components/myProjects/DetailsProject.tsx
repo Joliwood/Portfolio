@@ -3,6 +3,7 @@ import { Modal } from "react-bootstrap";
 import Image from "next/image";
 import { FiArrowLeft, FiX } from "react-icons/fi";
 
+import useReducedMotion from "../useReducedMotion";
 import TechnologyIcon from "./TechnologyIcon";
 import ProjectLink from "./ProjectButtonLink";
 import { projectStates, technologyLabel } from "./projectLabels";
@@ -22,14 +23,16 @@ const ProjectPreview = ({ src, fallback, alt }: {
   fallback: string;
   alt: string;
 }) => {
+  const reducedMotion = useReducedMotion();
+  const isGif = /\.gif(?:[?#]|$)/i.test(src);
   const [status, setStatus] = useState<"loading" | "ready" | "fallback">(
-    /\.gif(?:[?#]|$)/i.test(src) ? "loading" : "ready",
+    isGif ? "loading" : "ready",
   );
 
   return (
     <div className={styles.dialogPreview}>
       <Image
-        src={status === "fallback" ? fallback : src}
+        src={(reducedMotion && isGif) || status === "fallback" ? fallback : src}
         alt={alt}
         fill
         unoptimized
@@ -37,7 +40,7 @@ const ProjectPreview = ({ src, fallback, alt }: {
         onLoad={() => setStatus((current) => current === "loading" ? "ready" : current)}
         onError={() => setStatus("fallback")}
       />
-      {status === "loading" && (
+      {!reducedMotion && status === "loading" && (
         <div className={styles.previewLoader} role="status">
           Chargement de la présentation...
         </div>
@@ -78,7 +81,7 @@ const DetailsProject = ({
     onHide={closeModal}
     aria-labelledby="project-details-title"
   >
-    <header className={styles.dialogHeader}>
+    <div className={styles.dialogHeader}>
       <div>
         <h3 id="project-details-title">{project.title}</h3>
         <span data-state={project.state}>{projectStates[project.state]}</span>
@@ -86,7 +89,7 @@ const DetailsProject = ({
       <button type="button" aria-label="Fermer les détails" onClick={closeModal}>
         <FiX aria-hidden="true" size={21} />
       </button>
-    </header>
+    </div>
 
     <div className={styles.dialogBody}>
       <ProjectPreview
@@ -133,12 +136,12 @@ const DetailsProject = ({
       <ProjectStack stacks={project.stacks} />
     </div>
 
-    <footer className={styles.dialogFooter}>
+    <div className={styles.dialogFooter}>
       <button type="button" onClick={closeModal}>
         <FiArrowLeft aria-hidden="true" /> Retour aux projets
       </button>
       <ProjectLink selectedProject={project} />
-    </footer>
+    </div>
   </Modal>
 );
 

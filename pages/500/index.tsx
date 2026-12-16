@@ -1,18 +1,16 @@
-import React from 'react';
-import Link from 'next/link';
+import Head from "next/head";
+import Link from "next/link";
 
-const Custom500 = () => {
+export default function Custom500() {
   return (
-    <div>
-      <h1>404 - Page Not Found</h1>
-      <p>
-        Oops! The page you are looking for does not exist.
-      </p>
-      <Link href="/">
-        Go back to Home
-      </Link>
-    </div>
+    <main className="errorPage">
+      <Head>
+        <title>500 — Erreur du serveur | Guillaume Jolibois</title>
+        <meta name="robots" content="noindex" />
+      </Head>
+      <h1>500 — Erreur du serveur</h1>
+      <p>Une erreur est survenue. Merci de réessayer dans quelques instants.</p>
+      <Link href="/">Retour à l’accueil</Link>
+    </main>
   );
-};
-
-export default Custom500;
+}

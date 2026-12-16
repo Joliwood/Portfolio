@@ -33,7 +33,6 @@ const MyExperiences = () => {
   );
 
   const [currentDate, setCurrentDate] = useState<Date | null>(null);
-  const itemRefs = useRef([]);
 
   useEffect(() => {
     setCurrentDate(new Date());
@@ -58,7 +57,7 @@ const MyExperiences = () => {
   return (
     <section
       className={myExperiencesStyles.myExperiencesArea}
-      id="myExperienceArea"
+      id="myExperienceArea" tabIndex={-1}
       aria-label="Parcours"
     >
       <div className="separationEnsemble">
@@ -162,9 +161,6 @@ const MyExperiences = () => {
                   myExperiencesStyles.myExperiencesCompetencesContainer
                 } ${stacks[index] ? myExperiencesStyles.fadeInAnimation : ""}`}
                 style={stacks[index] ? { display: "flex" } : { display: "none" }}
-                ref={(ref) => {
-                  itemRefs.current[index] = ref as never;
-                }}
               >
                 {experience.stacks.map((stack) => (
                   <Image

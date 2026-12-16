@@ -8,6 +8,14 @@
   gap: 50px;
 }
 
+.contactMain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 50px;
+}
+
 .contactContainer {
   display: flex;
   justify-content: center;

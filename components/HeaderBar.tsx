@@ -2,21 +2,50 @@ import { IoClose } from "react-icons/io5";
 import { Link as ScrollLink } from "react-scroll";
 import { RxHamburgerMenu } from "react-icons/rx";
 import Link from "next/link";
-import React, { useState } from "react";
+import { useRef, useState } from "react";
 
 import CvDownloadButton from "./CvDownloadButton";
+import useReducedMotion from "./useReducedMotion";
 import ThemeButton from "./ThemeButton";
 
 import { headerBarStyles } from "#styles";
 import { Logo } from "#svg";
 
+const sections = [
+  { id: "homeArea", label: "Accueil", offset: -250 },
+  { id: "competencesArea", label: "Compétences", offset: -150 },
+  { id: "myProjectsArea", label: "Portfolio", offset: -150 },
+  { id: "myExperienceArea", label: "Mon expérience", offset: -150 },
+];
+
 const HeaderBar = () => {
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const reducedMotion = useReducedMotion();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  function goToSection(id: string) {
+    setIsMenuOpen(false);
+    document.getElementById(id)?.focus({ preventScroll: true });
+  }
+
   return (
-    <header className={headerBarStyles.headerBarArea}>
+    <header
+      className={headerBarStyles.headerBarArea}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsMenuOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (isMenuOpen && event.key === "Escape") {
+          setIsMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
       <div className={headerBarStyles.headerBarMain}>
-        <ScrollLink to="homeArea" href="#homeArea" aria-label="Accueil" smooth offset={-250} duration={500}>
+        <ScrollLink to="homeArea" href="#homeArea" aria-label="Accueil"
+          smooth={!reducedMotion} offset={-250} duration={500}
+          onClick={() => goToSection("homeArea")}
+        >
           <Logo />
         </ScrollLink>
 
@@ -25,6 +54,7 @@ const HeaderBar = () => {
         </div>
 
         <button
+          ref={menuButton}
           type="button"
           className={headerBarStyles.menuButton}
           aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
@@ -45,60 +75,27 @@ const HeaderBar = () => {
         aria-label="Navigation principale"
         className={`${headerBarStyles.headerBarButtonsEnsemble}${isMenuOpen ? ` ${headerBarStyles.headerBarMenuOpen}` : ""}`}
       >
-        <ScrollLink
-          to="homeArea"
-          spy
-          smooth
-          offset={-250}
-          duration={500}
-          onClick={() => setIsMenuOpen(false)}
-        >
-          <button type="button" className={headerBarStyles.headerBarButton}>
-            <h3>Accueil</h3>
-          </button>
-        </ScrollLink>
-        <ScrollLink
-          to="competencesArea"
-          spy
-          smooth
-          offset={-150}
-          duration={500}
-          onClick={() => setIsMenuOpen(false)}
-        >
-          <button type="button" className={headerBarStyles.headerBarButton}>
-            <h3>Compétences</h3>
-          </button>
-        </ScrollLink>
-        <ScrollLink
-          to="myProjectsArea"
-          spy
-          smooth
-          offset={-150}
-          duration={500}
-          onClick={() => setIsMenuOpen(false)}
-        >
-          <button type="button" className={headerBarStyles.headerBarButton}>
-            <h3>Portfolio</h3>
-          </button>
-        </ScrollLink>
-        <ScrollLink
-          to="myExperienceArea"
-          spy
-          smooth
-          offset={-150}
-          duration={500}
-          onClick={() => setIsMenuOpen(false)}
-        >
-          <button type="button" className={headerBarStyles.headerBarButton}>
-            <h3>Mon expérience</h3>
-          </button>
-        </ScrollLink>
+        {sections.map(({ id, label, offset }) => (
+          <ScrollLink
+            key={id}
+            className={headerBarStyles.headerBarButton}
+            to={id}
+            href={`#${id}`}
+            spy
+            smooth={!reducedMotion}
+            offset={offset}
+            duration={500}
+            onClick={() => goToSection(id)}
+          >
+            <span>{label}</span>
+          </ScrollLink>
+        ))}
         <Link
           href="/contact"
           className={headerBarStyles.headerBarButton}
           onClick={() => setIsMenuOpen(false)}
         >
-          <h3>Contact</h3>
+          <span>Contact</span>
         </Link>
         <CvDownloadButton />
         <div className={headerBarStyles.themeSwitchContainer}>

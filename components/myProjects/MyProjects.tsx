@@ -72,7 +72,7 @@ const MyProjects = () => {
   }, [selectedProject, showModal]);
 
   return (
-    <section className={myProjectsStyles.myProjectsArea} id="myProjectsArea" aria-label="Projets">
+    <section className={myProjectsStyles.myProjectsArea} id="myProjectsArea" tabIndex={-1} aria-label="Projets">
       <div className="separationEnsemble">
         <div className="separationbar" />
         <h2>Mes projets</h2>

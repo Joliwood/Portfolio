@@ -37,7 +37,7 @@
   align-items: center;
   gap: clamp(5px, 1.5vw, 22px);
 
-  > :global(.active) .headerBarButton {
+  > .headerBarButton:global(.active) {
     --nav-background: var(--theme-semi-special-color);
     color: var(--theme-accent-text);
   }
@@ -62,7 +62,8 @@
   cursor: pointer;
   transition: color 180ms, background-color 180ms;
 
-  h3 {
+  span {
+    font-family: GeneralSans-Medium;
     color: inherit;
     font-size: 0.96rem;
   }
@@ -120,21 +121,12 @@
 
 .returnTopScrollContainer {
   position: fixed;
-  display: none;
   --offset: clamp(20px, 10px + 100vw / 48, 50px);
   right: var(--offset);
   bottom: var(--offset);
   z-index: 10;
   box-shadow: var(--theme-shadow);
-}
-
-.animatedAppears {
-  display: grid;
   animation: appear 180ms ease-out both;
-}
-
-.animatedDisappears {
-  pointer-events: none;
 }
 
 @keyframes appear {
@@ -278,16 +270,16 @@
     border-radius: 0;
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      h3 {
+      span {
         transition: translate 240ms ease;
       }
 
-      &:hover h3 {
+      &:hover span {
         translate: -6px 0;
       }
     }
 
-    h3 {
+    span {
       position: relative;
       display: grid;
       align-items: center;
@@ -310,8 +302,8 @@
     }
   }
 
-  .headerBarButton:is(:hover, :focus-visible) h3::before,
-  .headerBarButtonsEnsemble > :global(.active) .headerBarButton h3::before {
+  .headerBarButton:is(:hover, :focus-visible) span::before,
+  .headerBarButtonsEnsemble > .headerBarButton:global(.active) span::before {
     color: var(--theme-accent-text);
     transform: scaleX(1.3);
   }

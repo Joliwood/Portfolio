@@ -38,13 +38,17 @@
   gap: clamp(5px, 1.5vw, 22px);
 
   > :global(.active) .headerBarButton {
-    background: var(--theme-semi-special-color);
+    --nav-background: var(--theme-semi-special-color);
     color: var(--theme-accent-text);
   }
 }
 
 .headerBarButton {
-  @include button-highlight.hover;
+  @media (width > 1024px) {
+    @include button-highlight.hover;
+
+    background: var(--nav-background, transparent);
+  }
 
   display: grid;
   place-items: center;
@@ -53,7 +57,6 @@
   padding: 8px 10px;
   border: 0;
   border-radius: 9px;
-  background: transparent;
   color: var(--theme-muted-color);
   white-space: nowrap;
   cursor: pointer;
@@ -65,8 +68,8 @@
   }
 
   &:hover {
+    --nav-background: var(--theme-semi-special-color);
     color: var(--theme-accent-text);
-    background-color: var(--theme-semi-special-color);
   }
 }
 
@@ -170,8 +173,24 @@
   }
 
   .headerBarArea {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 66px 0fr;
+    align-items: stretch;
     padding-inline: 5vw;
+
+    &:has(.headerBarMenuOpen) {
+      grid-template-rows: 66px 1fr;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: grid-template-rows 580ms cubic-bezier(0.215, 0.61, 0.355, 1);
+
+      &:has(.headerBarMenuOpen) {
+        // The sixth item finishes after five 90ms delays and its 400ms entrance.
+        transition: grid-template-rows 850ms ease;
+      }
+    }
   }
 
   .headerBarMain {
@@ -181,41 +200,120 @@
   }
 
   .headerBarButtonsEnsemble {
-    --mobile-menu-height: min(320px, calc(100dvh - 66px));
-    display: none;
     width: 100%;
     flex-direction: column;
     align-items: stretch;
-    overflow: auto;
-    max-height: var(--mobile-menu-height);
+    overflow: hidden;
+    min-height: 0;
+    max-height: calc(100dvh - 66px);
     gap: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    > :not(.themeSwitchContainer) {
+      flex-shrink: 0;
+      opacity: 0;
+      translate: min(36vw, 150px) 0;
+    }
 
     > .CvDownloadButtonContainer {
-      align-self: flex-start;
-      padding: 10px 0 16px;
+      align-self: flex-end;
+      padding: 10px 10px 16px;
+      background: linear-gradient(to right, transparent, var(--theme-special-color)) top / 100% 2px no-repeat;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity 580ms cubic-bezier(0.215, 0.61, 0.355, 1),
+        visibility 0s 580ms;
+
+      > :not(.themeSwitchContainer) {
+        transition:
+          translate 280ms ease var(--exit-delay),
+          opacity 280ms ease var(--exit-delay),
+          color 180ms, background-color 180ms;
+      }
+
+      // Five navigation links followed by the CV.
+      $rows: 6;
+      @for $row from 1 through $rows {
+        > :nth-child(#{$row}) {
+          --enter-delay: #{($row - 1) * 90ms};
+          --exit-delay: #{($rows - $row) * 55ms};
+        }
+      }
     }
   }
 
   .headerBarMenuOpen {
-    display: flex;
-    animation: revealMobileMenu 360ms ease-out;
+    overflow-y: auto;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 
     > :not(.themeSwitchContainer) {
-      animation: revealMobileMenuItem 220ms ease-out var(--menu-item-delay, 30ms) both;
+      opacity: 1;
+      translate: 0;
+    }
 
-      &:nth-child(2) { --menu-item-delay: 55ms; }
-      &:nth-child(3) { --menu-item-delay: 80ms; }
-      &:nth-child(4) { --menu-item-delay: 105ms; }
-      &:nth-child(5) { --menu-item-delay: 130ms; }
-      &:nth-child(6) { --menu-item-delay: 155ms; }
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 320ms ease;
+
+      > :not(.themeSwitchContainer) {
+        transition:
+          translate 400ms ease var(--enter-delay),
+          opacity 400ms ease var(--enter-delay),
+          color 180ms, background-color 180ms;
+      }
     }
   }
 
   .headerBarButton {
     width: 100%;
     min-height: 46px;
-    border-bottom: 1px solid var(--theme-border);
+    justify-items: end;
+    padding: 0;
+    background: transparent;
     border-radius: 0;
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      h3 {
+        transition: translate 240ms ease;
+      }
+
+      &:hover h3 {
+        translate: -6px 0;
+      }
+    }
+
+    h3 {
+      position: relative;
+      display: grid;
+      align-items: center;
+      align-self: stretch;
+      padding-inline: 10px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 2px;
+        background: linear-gradient(to right, transparent, currentColor);
+        color: var(--theme-special-color);
+        transform-origin: right;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition: transform 240ms ease, color 180ms ease;
+        }
+      }
+    }
+  }
+
+  .headerBarButton:is(:hover, :focus-visible) h3::before,
+  .headerBarButtonsEnsemble > :global(.active) .headerBarButton h3::before {
+    color: var(--theme-accent-text);
+    transform: scaleX(1.3);
   }
 
   .themeSwitchContainerSmallDevices {
@@ -231,28 +329,5 @@
 
   .menuButton {
     display: grid;
-  }
-}
-
-@keyframes revealMobileMenu {
-  from { max-height: 0; }
-  to { max-height: var(--mobile-menu-height); }
-}
-
-@keyframes revealMobileMenuItem {
-  from {
-    opacity: 0;
-    transform: translateX(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .headerBarMenuOpen,
-  .headerBarMenuOpen > :not(.themeSwitchContainer) {
-    animation: none;
   }
 }

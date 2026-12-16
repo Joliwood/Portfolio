@@ -401,7 +401,8 @@
   border: 1px solid var(--theme-border);
   border-radius: var(--theme-radius);
   background: var(--theme-dark-color);
-  box-shadow: var(--theme-shadow);
+  // Keep the side shadows within half of the 24px grid gap.
+  box-shadow: 0 6px 10px -5px var(--theme-shadow-color);
   transition: border-color 180ms ease-out;
 
   &:hover,

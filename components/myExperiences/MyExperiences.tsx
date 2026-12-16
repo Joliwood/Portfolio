@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { FiChevronDown } from "react-icons/fi";
 
 import { myExperiencesData } from "../data";
 
@@ -7,7 +8,20 @@ import { animationsStyles, myExperiencesStyles } from "#styles";
 import { SimpleArray } from "#svg";
 import { dateCalculator } from "#utils";
 
+const initialCount = 3;
+const remainingCount = myExperiencesData.length - initialCount;
+
 const MyExperiences = () => {
+  const [showAll, setShowAll] = useState(false);
+  const visibleExperiences = showAll
+    ? myExperiencesData
+    : myExperiencesData.slice(0, initialCount);
+  const firstRevealedTitle = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (showAll) firstRevealedTitle.current?.focus({ preventScroll: true });
+  }, [showAll]);
+
   const [stacksVisibility, setStacksVisibility] = useState(
     Array(myExperiencesData.length).fill(false),
   );
@@ -54,7 +68,7 @@ const MyExperiences = () => {
       </div>
 
       <div className={myExperiencesStyles.myExperiencesContainer}>
-        {myExperiencesData.map((experience, index) => {
+        {visibleExperiences.map((experience, index) => {
           const isOngoing =
             experience.dateEndMonth === "now" || experience.dateEndYear === "now";
 
@@ -67,7 +81,11 @@ const MyExperiences = () => {
               <div
                 className={myExperiencesStyles.myExperiencesDescriptionContainer}
               >
-                <h3 className={myExperiencesStyles.myExperiencesTitle}>
+                <h3
+                  className={myExperiencesStyles.myExperiencesTitle}
+                  ref={index === initialCount ? firstRevealedTitle : undefined}
+                  tabIndex={index === initialCount ? -1 : undefined}
+                >
                   {experience.title}
                 </h3>
 
@@ -162,6 +180,16 @@ const MyExperiences = () => {
             </div>
           );
         })}
+        {!showAll && remainingCount > 0 && (
+          <button
+            type="button"
+            className={myExperiencesStyles.showMore}
+            onClick={() => setShowAll(true)}
+          >
+            Voir le reste de mes expériences
+            <FiChevronDown aria-hidden="true" size={18} />
+          </button>
+        )}
       </div>
     </section>
   );

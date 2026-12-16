@@ -16,6 +16,27 @@
   gap: 50px;
 }
 
+.showMore {
+  @include button-highlight.button;
+
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--theme-special-color);
+  color: var(--theme-on-accent);
+  font: 600 0.94rem/1.35 GeneralSans-Variable, sans-serif;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--theme-special-enhanced-color);
+  }
+}
+
 .myExperiencesBlockContainer {
   display: flex;
   flex-direction: column;

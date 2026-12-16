@@ -139,23 +139,23 @@ html, body {
 
 @mixin light-theme {
   color-scheme: light;
-  --theme-background-color: #ebeae7;
+  --theme-background-color: #fafafa;
   --theme-dark-color: #ffffff;
-  --theme-semi-dark-color: #f5f3ef;
-  --theme-light-color: #2c2c3c;
-  --theme-muted-color: #5c5861;
-  --theme-special-color: #b58463;
-  --theme-special-enhanced-color: #c39779;
-  --theme-accent-text: #774a30;
-  --theme-semi-special-color: #eee1d7;
-  --theme-on-accent: #201913;
-  --theme-border: #d8d1c9;
-  --theme-border-strong: #a18b7c;
+  --theme-semi-dark-color: #f1f1f2;
+  --theme-light-color: #18191c;
+  --theme-muted-color: #53545c;
+  --theme-special-color: color-mix(in srgb, var(--theme-special-enhanced-color) 82%, var(--theme-accent-text));
+  --theme-special-enhanced-color: #d5b382;
+  --theme-accent-text: #714817;
+  --theme-semi-special-color: color-mix(in srgb, var(--theme-special-enhanced-color) 28%, var(--theme-dark-color));
+  --theme-on-accent: #18191c;
+  --theme-border: #cdced2;
+  --theme-border-strong: #686970;
   --theme-headerBar: rgb(255 255 255 / 70%);
-  --theme-halo: #b5846340;
-  --theme-shadow-color: #42342750;
-  --theme-shadow: 0 16px 40px -24px var(--theme-shadow-color), 0 3px 8px #4234270d;
-  --theme-overlay: #201b17a3;
+  --theme-halo: #d5b38245;
+  --theme-shadow-color: #18191c38;
+  --theme-shadow: 0 16px 40px -24px var(--theme-shadow-color), 0 3px 8px #18191c09;
+  --theme-overlay: #18191ca3;
   --theme-sun: none;
   --theme-moon: block;
 }

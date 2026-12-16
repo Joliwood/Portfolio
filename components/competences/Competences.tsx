@@ -35,7 +35,7 @@ const competencesData = [
 
 const Competences = () => {
   return (
-    <section className={competencesStyles.competencesArea} id="competencesArea" aria-label="Compétences">
+    <section className={competencesStyles.competencesArea} id="competencesArea" tabIndex={-1} aria-label="Compétences">
       <div className="separationEnsemble">
         <div className="separationbar" />
         <h2>Compétences</h2>

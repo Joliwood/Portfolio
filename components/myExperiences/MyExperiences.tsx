@@ -1,5 +1,6 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { FiChevronDown } from "react-icons/fi";
 
 import { myExperiencesData } from "../data";
 
@@ -7,7 +8,20 @@ import { animationsStyles, myExperiencesStyles } from "#styles";
 import { SimpleArray } from "#svg";
 import { dateCalculator } from "#utils";
 
+const initialCount = 3;
+const remainingCount = myExperiencesData.length - initialCount;
+
 const MyExperiences = () => {
+  const [showAll, setShowAll] = useState(false);
+  const visibleExperiences = showAll
+    ? myExperiencesData
+    : myExperiencesData.slice(0, initialCount);
+  const firstRevealedTitle = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (showAll) firstRevealedTitle.current?.focus({ preventScroll: true });
+  }, [showAll]);
+
   const [stacksVisibility, setStacksVisibility] = useState(
     Array(myExperiencesData.length).fill(false),
   );
@@ -18,7 +32,11 @@ const MyExperiences = () => {
     Array(myExperiencesData.length).fill(false),
   );
 
-  const itemRefs = useRef([]);
+  const [currentDate, setCurrentDate] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setCurrentDate(new Date());
+  }, []);
 
   const handleToggleStacks = (index: number) => {
     const updatedStacks = [...stacks];
@@ -39,7 +57,7 @@ const MyExperiences = () => {
   return (
     <section
       className={myExperiencesStyles.myExperiencesArea}
-      id="myExperienceArea"
+      id="myExperienceArea" tabIndex={-1}
       aria-label="Parcours"
     >
       <div className="separationEnsemble">
@@ -49,109 +67,125 @@ const MyExperiences = () => {
       </div>
 
       <div className={myExperiencesStyles.myExperiencesContainer}>
-        {myExperiencesData.map((experience, index) => (
-          <div
-            className={myExperiencesStyles.myExperiencesBlockContainer}
-            data-aos={index % 2 === 0 ? "fade-right" : "fade-left"}
-            key={experience.title}
-          >
+        {visibleExperiences.map((experience, index) => {
+          const isOngoing =
+            experience.dateEndMonth === "now" || experience.dateEndYear === "now";
+
+          return (
             <div
-              className={myExperiencesStyles.myExperiencesDescriptionContainer}
+              className={myExperiencesStyles.myExperiencesBlockContainer}
+              data-aos={index % 2 === 0 ? "fade-right" : "fade-left"}
+              key={experience.title}
             >
-              <div className={myExperiencesStyles.myExperiencesTitleEnsemble}>
-                <h3 className={myExperiencesStyles.myExperiencesTitle}>
+              <div
+                className={myExperiencesStyles.myExperiencesDescriptionContainer}
+              >
+                <h3
+                  className={myExperiencesStyles.myExperiencesTitle}
+                  ref={index === initialCount ? firstRevealedTitle : undefined}
+                  tabIndex={index === initialCount ? -1 : undefined}
+                >
                   {experience.title}
                 </h3>
-              </div>
 
-              <p>
-                Début : {experience.dateStartMonth}/{experience.dateStartYear}
-                {experience.dateEndMonth === "now" ||
-                experience.dateEndYear === "now"
-                  ? " - En cours "
-                  : ` - Fin ${experience.dateEndMonth}/${experience.dateEndYear}`}
-                (
-                {dateCalculator(
-                  experience.dateStartMonth,
-                  experience.dateStartYear,
-                  experience.dateEndMonth,
-                  experience.dateEndYear,
-                )}
-                )
-              </p>
-
-              {experience.descriptions.map((description) => (
-                <p
-                  key={description}
-                  className={myExperiencesStyles.myExperiencesDescriptionText}
-                >
-                  {description}
+                <p>
+                  Début : {experience.dateStartMonth}/{experience.dateStartYear}
+                  {isOngoing
+                    ? " - En cours"
+                    : ` - Fin ${experience.dateEndMonth}/${experience.dateEndYear}`}
+                  {(!isOngoing || currentDate) &&
+                    ` (${dateCalculator(
+                      experience.dateStartMonth,
+                      experience.dateStartYear,
+                      experience.dateEndMonth,
+                      experience.dateEndYear,
+                      currentDate ?? undefined,
+                    )})`}
                 </p>
-              ))}
 
-              <div className={myExperiencesStyles.myExperiencesLinksContainer}>
-                {experience.projectCreated.map((project) => (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    key={project.title}
+                {experience.descriptions.map((description) => (
+                  <p
+                    key={description}
+                    className={myExperiencesStyles.myExperiencesDescriptionText}
                   >
-                    <button
-                      type="button"
-                      className={myExperiencesStyles.myExperiencesLinkButton}
+                    {description}
+                  </p>
+                ))}
+
+                <div className={myExperiencesStyles.myExperiencesLinksContainer}>
+                  {experience.projectCreated.map((project) => (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      key={project.title}
                     >
-                      <h4
-                        className={
-                          myExperiencesStyles.myExperiencesLinkButtonText
-                        }
+                      <button
+                        type="button"
+                        className={myExperiencesStyles.myExperiencesLinkButton}
                       >
-                        {project.title}
-                      </h4>
-                    </button>
-                  </a>
+                        <h4
+                          className={
+                            myExperiencesStyles.myExperiencesLinkButtonText
+                          }
+                        >
+                          {project.title}
+                        </h4>
+                      </button>
+                    </a>
+                  ))}
+                </div>
+
+                {experience.stacks.length > 0 && (
+                  <button
+                    type="button"
+                    className={myExperiencesStyles.stacksToggler}
+                    onClick={() => handleToggleStacks(index)}
+                    aria-expanded={stacksVisibility[index]}
+                  >
+                    <div
+                      className={
+                        rotatedStates[index] ? animationsStyles.rotate90deg : ""
+                      }
+                    >
+                      <SimpleArray />
+                    </div>
+                    <p>
+                      {stacksVisibility[index] ? "Masquer la stack" : "Voir la stack"}
+                    </p>
+                  </button>
+                )}
+              </div>
+              <div
+                className={`${
+                  myExperiencesStyles.myExperiencesCompetencesContainer
+                } ${stacks[index] ? myExperiencesStyles.fadeInAnimation : ""}`}
+                style={stacks[index] ? { display: "flex" } : { display: "none" }}
+              >
+                {experience.stacks.map((stack) => (
+                  <Image
+                    src={`/images/competence/${stack.toLowerCase().replaceAll(" ", "")}Logo.png`}
+                    alt={stack}
+                    title={stack}
+                    width={35}
+                    height={35}
+                    key={stack}
+                  />
                 ))}
               </div>
-
-              <button
-                type="button"
-                className={myExperiencesStyles.stacksToggler}
-                onClick={() => handleToggleStacks(index)}
-              >
-                <div
-                  className={
-                    rotatedStates[index] ? animationsStyles.rotate90deg : ""
-                  }
-                >
-                  <SimpleArray />
-                </div>
-                <p style={{ marginLeft: "5px" }}>
-                  {stacksVisibility[index] ? "Cacher" : "Voir"} les stacks
-                </p>
-              </button>
             </div>
-            <div
-              className={`${
-                myExperiencesStyles.myExperiencesCompetencesContainer
-              } ${stacks[index] ? myExperiencesStyles.fadeInAnimation : ""}`}
-              style={stacks[index] ? { display: "flex" } : { display: "none" }}
-              ref={(ref) => {
-                itemRefs.current[index] = ref as never;
-              }}
-            >
-              {experience.stacks.map((stack) => (
-                <Image
-                  src={`/images/competence/${stack.toLowerCase()}Logo.png`}
-                  alt={stack}
-                  title={stack}
-                  width={35}
-                  height={35}
-                  key={stack}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
+          );
+        })}
+        {!showAll && remainingCount > 0 && (
+          <button
+            type="button"
+            className={myExperiencesStyles.showMore}
+            onClick={() => setShowAll(true)}
+          >
+            Voir le reste de mes expériences
+            <FiChevronDown aria-hidden="true" size={18} />
+          </button>
+        )}
       </div>
     </section>
   );

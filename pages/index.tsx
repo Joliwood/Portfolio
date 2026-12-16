@@ -1,5 +1,5 @@
 import React from "react";
-import Head from "next/head";
+import PageHead from "../components/PageHead";
 
 import {
   Competences,
@@ -14,21 +14,17 @@ import {
 const App = () => {
   return (
     <div className="App">
-      <Head>
-        <title>
-          Développeur Full Stack - JS | TS | SQL - Guillaume Jolibois
-        </title>
-        <link rel="canonical" href="https://guillaume-jolibois.fr/" />
-      </Head>
+      <PageHead page="home" />
 
-      <ReturnTopScroller />
+      <a className="skipLink" href="#contenu">Aller au contenu principal</a>
 
       <HeaderBar />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <Home />
         <Competences />
         <MyProjects />
         <MyExperiences />
+        <ReturnTopScroller />
       </main>
       <Footer />
     </div>

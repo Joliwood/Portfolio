@@ -1,18 +1,16 @@
-import React from 'react';
-import Link from 'next/link';
+import Head from "next/head";
+import Link from "next/link";
 
-const Custom404 = () => {
+export default function Custom404() {
   return (
-    <div>
-      <h1>404 - Page Not Found</h1>
-      <p>
-        Oops! The page you are looking for does not exist.
-      </p>
-      <Link href="/">
-        Go back to Home
-      </Link>
-    </div>
+    <main className="errorPage">
+      <Head>
+        <title>404 — Page introuvable | Guillaume Jolibois</title>
+        <meta name="robots" content="noindex" />
+      </Head>
+      <h1>404 — Page introuvable</h1>
+      <p>Cette page n’existe pas ou a été déplacée.</p>
+      <Link href="/">Retour à l’accueil</Link>
+    </main>
   );
-};
-
-export default Custom404;
+}

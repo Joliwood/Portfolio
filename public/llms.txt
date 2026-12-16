@@ -14,7 +14,8 @@ Guillaume Jolibois est un développeur Full Stack spécialisé en TypeScript et 
 
 ## Expériences professionnelles
 
-- **Agrisight (Javelot)** — Développeur Full Stack (nov. 2023 – présent) : Micro-services Node.js/TypeScript, composants Rust critiques, Architecture Hexagonale, API GraphQL, communication inter-services gRPC et RabbitMQ, MongoDB, Redis, React, Design System Atomic documenté via Storybook. Organisation en Squads / Feature Teams.
+- **[Get & Share](https://www.get-and-share.com/)** — Ingénieur Full Stack (depuis sept. 2026, CDI, Lyon, hybride). Développement du module Diagnostics de la Conformité sur une plateforme SaaS de gestion de patrimoine immobilier, sécurisation des routes d'API, tests unitaires et d'intégration sur base réelle, revues de code et suivi des tickets. Angular, TypeScript, NgRx, AG Grid, NestJS, Sequelize, MySQL, Nx et Jest.
+- **Agrisight (Javelot)** — Développeur Full Stack (nov. 2023 – juil. 2026) : Micro-services Node.js/TypeScript, composants Rust critiques, Architecture Hexagonale, API GraphQL, communication inter-services gRPC et RabbitMQ, MongoDB, Redis, React, Design System Atomic documenté via Storybook. Organisation en Squads / Feature Teams.
 - **O'sport** — Développeur Full Stack (août–sept. 2023) : MVP de mise en relation sportive. API REST Node.js/TypeScript, modélisation PostgreSQL, ORM Prisma, React (Vite), Tailwind CSS, DaisyUI, authentification JWT, déploiement Netlify/Render.
 - **O'clock** — Formation Développeur Full Stack JavaScript (mars–sept. 2023) : 798h temps plein, titre RNCP bac+2, Grande École du Numérique.
 - **Agartha** — Développeur Front-End React/Next.js Freelance (juin 2022 – juin 2023) : Application Web3 sur la blockchain Solana. Design System Tailwind CSS, intégration wallet et Smart Contracts, gestion d'état asynchrone complexe. Pilotage Agile en autonomie.

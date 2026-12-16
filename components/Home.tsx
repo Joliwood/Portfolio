@@ -1,13 +1,17 @@
 import React from "react";
 import Image from "next/image";
 
-import { homeStyles } from "#styles";
+import { animationsStyles, homeStyles } from "#styles";
 import { GithubLogo, LinkedinLogo } from "#svg";
 
 const Home = () => {
   return (
-    <section className={homeStyles.homeArea} id="homeArea" aria-label="Présentation">
-      <div className={homeStyles.homeDescriptionContainer}>
+    <section
+      className={`${homeStyles.homeArea} ${animationsStyles.borderSequence}`}
+      id="homeArea" tabIndex={-1}
+      aria-label="Présentation"
+    >
+      <div className={`${homeStyles.homeDescriptionContainer} ${animationsStyles.animatedBorderFromMiddleLeft}`}>
         <div className={homeStyles.homeDescription}>
           <h1>Guillaume Jolibois</h1>
           <h2>Développeur Full Stack</h2>
@@ -27,7 +31,7 @@ const Home = () => {
             <a
               href="https://www.linkedin.com/in/guillaume-jolibois-430426119/"
               target="_blank"
-              aria-label="Linkedin link"
+              aria-label="Profil LinkedIn de Guillaume Jolibois"
               rel="noreferrer"
             >
               <LinkedinLogo />
@@ -35,7 +39,7 @@ const Home = () => {
             <a
               href="https://github.com/Joliwood"
               target="_blank"
-              aria-label="Github link"
+              aria-label="Profil GitHub de Guillaume Jolibois"
               rel="noreferrer"
             >
               <GithubLogo />
@@ -44,14 +48,14 @@ const Home = () => {
         </div>
       </div>
 
-      <div className={homeStyles.homeLine} />
+      <div className={homeStyles.homeLine} aria-hidden="true" />
 
       <Image
         src="/images/profilePicture.png"
         width={500}
         height={500}
+        sizes="(max-width: 625px) 250px, (max-width: 1000px) 40vw, 400px"
         alt="Photo de profil de Guillaume Jolibois, développeur Full Stack"
-        title="profile"
         className={`${homeStyles.homeProfilePicture} ${homeStyles.unselectable}`}
         priority
       />

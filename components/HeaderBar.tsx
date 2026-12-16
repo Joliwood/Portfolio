@@ -1,167 +1,105 @@
-import { BsSun } from "react-icons/bs";
 import { IoClose } from "react-icons/io5";
 import { Link as ScrollLink } from "react-scroll";
-import { MdOutlineNightsStay } from "react-icons/md";
 import { RxHamburgerMenu } from "react-icons/rx";
 import Link from "next/link";
-import React, { useState, useEffect } from "react";
+import { useRef, useState } from "react";
 
 import CvDownloadButton from "./CvDownloadButton";
+import useReducedMotion from "./useReducedMotion";
+import ThemeButton from "./ThemeButton";
 
-import { animationsStyles, headerBarStyles } from "#styles";
+import { headerBarStyles } from "#styles";
 import { Logo } from "#svg";
 
+const sections = [
+  { id: "homeArea", label: "Accueil", offset: -250 },
+  { id: "competencesArea", label: "Compétences", offset: -150 },
+  { id: "myProjectsArea", label: "Portfolio", offset: -150 },
+  { id: "myExperienceArea", label: "Mon expérience", offset: -150 },
+];
+
 const HeaderBar = () => {
-  const [toggleMenu, setToggleMenu] = useState(true);
-  const [animatedMenu, setAnimatedMenu] = useState<boolean | null>(null);
-  const [lightTheme, setLightTheme] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const reducedMotion = useReducedMotion();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const changeTheme = () => {
-    const rootTheme = document.querySelector(":root");
-    rootTheme?.classList.toggle("lightTheme");
-    setLightTheme(!lightTheme);
-  };
-
-  const disableBodyScroll = () => {
-    document.body.style.overflow = "hidden";
-  };
-
-  const enableBodyScroll = () => {
-    document.body.style.overflow = "auto";
-  };
-
-  useEffect(() => {
-    if (toggleMenu) {
-      enableBodyScroll();
-    } else {
-      disableBodyScroll();
-    }
-  }, [toggleMenu]);
+  function goToSection(id: string) {
+    setIsMenuOpen(false);
+    document.getElementById(id)?.focus({ preventScroll: true });
+  }
 
   return (
-    <header className={headerBarStyles.headerBarArea}>
+    <header
+      className={headerBarStyles.headerBarArea}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsMenuOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (isMenuOpen && event.key === "Escape") {
+          setIsMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
       <div className={headerBarStyles.headerBarMain}>
-        <ScrollLink to="homeArea" spy smooth offset={-250} duration={500}>
+        <ScrollLink to="homeArea" href="#homeArea" aria-label="Accueil"
+          smooth={!reducedMotion} offset={-250} duration={500}
+          onClick={() => goToSection("homeArea")}
+        >
           <Logo />
         </ScrollLink>
 
         <div className={headerBarStyles.themeSwitchContainerSmallDevices}>
-          {lightTheme ? (
-            <MdOutlineNightsStay
-              className={headerBarStyles.themeIcon}
-              onClick={changeTheme}
-            />
-          ) : (
-            <BsSun
-              className={headerBarStyles.themeIcon}
-              onClick={changeTheme}
-            />
-          )}
+          <ThemeButton />
         </div>
 
-        <div className={headerBarStyles.headerBarBurgerMenuIcons}>
-          {toggleMenu && (
-            <RxHamburgerMenu
-              className={headerBarStyles.whiteIcon}
-              size="2em"
-              onClick={() => {
-                setToggleMenu(!toggleMenu);
-                setAnimatedMenu(true);
-              }}
-            />
+        <button
+          ref={menuButton}
+          type="button"
+          className={headerBarStyles.menuButton}
+          aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          {isMenuOpen ? (
+            <IoClose aria-hidden="true" />
+          ) : (
+            <RxHamburgerMenu aria-hidden="true" />
           )}
-          {!toggleMenu && (
-            <IoClose
-              className={headerBarStyles.whiteIcon}
-              size="2em"
-              onClick={() => {
-                setToggleMenu(!toggleMenu);
-                setAnimatedMenu(false);
-              }}
-            />
-          )}
-        </div>
+        </button>
       </div>
 
       <nav
+        id="main-navigation"
         aria-label="Navigation principale"
-        className={`
-          ${headerBarStyles.headerBarButtonsEnsemble}
-          ${animatedMenu ? animationsStyles.headerBarAnimationOn : ""}
-          ${
-            !animatedMenu && animatedMenu !== null
-              ? animationsStyles.headerBarAnimationOff
-              : ""
-          }
-        `}
-        style={!toggleMenu ? { display: "flex" } : {}}
+        className={`${headerBarStyles.headerBarButtonsEnsemble}${isMenuOpen ? ` ${headerBarStyles.headerBarMenuOpen}` : ""}`}
       >
-        <ScrollLink
-          to="homeArea"
-          spy
-          smooth
-          offset={-250}
-          duration={500}
-          onClick={() => setToggleMenu(true)}
+        {sections.map(({ id, label, offset }) => (
+          <ScrollLink
+            key={id}
+            className={headerBarStyles.headerBarButton}
+            to={id}
+            href={`#${id}`}
+            spy
+            smooth={!reducedMotion}
+            offset={offset}
+            duration={500}
+            onClick={() => goToSection(id)}
+          >
+            <span>{label}</span>
+          </ScrollLink>
+        ))}
+        <Link
+          href="/contact"
+          className={headerBarStyles.headerBarButton}
+          onClick={() => setIsMenuOpen(false)}
         >
-          <button type="button" className={headerBarStyles.headerBarButton}>
-            <h3>Accueil</h3>
-          </button>
-        </ScrollLink>
-        <ScrollLink
-          to="competencesArea"
-          spy
-          smooth
-          offset={-150}
-          duration={500}
-          onClick={() => setToggleMenu(true)}
-        >
-          <button type="button" className={headerBarStyles.headerBarButton}>
-            <h3>Compétences</h3>
-          </button>
-        </ScrollLink>
-        <ScrollLink
-          to="myProjectsArea"
-          spy
-          smooth
-          offset={-150}
-          duration={500}
-          onClick={() => setToggleMenu(true)}
-        >
-          <button type="button" className={headerBarStyles.headerBarButton}>
-            <h3>Portfolio</h3>
-          </button>
-        </ScrollLink>
-        <ScrollLink
-          to="myExperienceArea"
-          spy
-          smooth
-          offset={-150}
-          duration={500}
-          onClick={() => setToggleMenu(true)}
-        >
-          <button type="button" className={headerBarStyles.headerBarButton}>
-            <h3>Mon experience</h3>
-          </button>
-        </ScrollLink>
-        <button type="button" className={headerBarStyles.headerBarButton}>
-          <Link href="/contact" onClick={() => setToggleMenu(true)}>
-            <h3>Contact</h3>
-          </Link>
-        </button>
+          <span>Contact</span>
+        </Link>
         <CvDownloadButton />
         <div className={headerBarStyles.themeSwitchContainer}>
-          {lightTheme ? (
-            <MdOutlineNightsStay
-              className={headerBarStyles.themeIcon}
-              onClick={changeTheme}
-            />
-          ) : (
-            <BsSun
-              className={headerBarStyles.themeIcon}
-              onClick={changeTheme}
-            />
-          )}
+          <ThemeButton />
         </div>
       </nav>
     </header>

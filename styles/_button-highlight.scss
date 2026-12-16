@@ -1,0 +1,41 @@
+@function reflection($strength: 1) {
+  @return linear-gradient(120deg, rgba(white, 0.6 * $strength), transparent 53%, rgba(black, 0.267 * $strength));
+}
+
+@mixin gradient($weight: 1) {
+  background: reflection();
+  mask-image: linear-gradient(100deg, black, #0005 46%, black);
+  mix-blend-mode: overlay;
+  opacity: 0.8 * $weight;
+}
+
+@mixin button($weight: 1) {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    @include gradient($weight);
+  }
+}
+
+@mixin hover-base {
+  @include button(0);
+
+  &::before {
+    transition: opacity 150ms;
+  }
+}
+
+@mixin hover {
+  @include hover-base;
+
+  &:hover:not(:disabled)::before {
+    opacity: 0.4;
+  }
+}

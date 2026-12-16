@@ -7,7 +7,7 @@ const SimpleArray = () => {
         <g>
           <path
             fill="transparent"
-            stroke="var(--theme-light-color)"
+            stroke="currentColor"
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeWidth="2"

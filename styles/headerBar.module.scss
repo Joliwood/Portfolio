@@ -1,42 +1,33 @@
+@use "button-highlight";
+
 .headerBarArea {
   position: fixed;
-  top: 0;
-  z-index: 2;
+  inset: 0 0 auto;
+  z-index: 20;
   display: flex;
-  height: auto;
-  width: 100vw;
-  justify-content: space-between;
-  background-color: var(--theme-headerBar);
+  box-sizing: border-box;
   align-items: center;
-  border-bottom: 1px solid var(--theme-special-color);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  justify-content: space-between;
+  padding-inline: 24px;
+  border-bottom: 1px solid var(--theme-border);
+  background: var(--theme-headerBar);
+  backdrop-filter: blur(16px);
 }
 
 .headerBarMain {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
-  height: 80px;
-  margin-left: 5vw;
-
-  > h2 {
-    font-size: 2.6rem;
-    color: var(--theme-special-color);
-    margin-left: 5vw;
-  }
+  min-height: 72px;
 
   > a {
-    height: 100%;
-    display: contents;
-    margin-left: 5vw;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
 
-    > img {
-      margin-left: 5vw;
-      height: 100%;
-      object-fit: contain;
-      width: auto;
+    > svg {
+      width: 40px;
+      height: 40px;
     }
   }
 }
@@ -44,230 +35,291 @@
 .headerBarButtonsEnsemble {
   display: flex;
   align-items: center;
-  gap: 30px;
-  margin-right: 5vw;
+  gap: clamp(5px, 1.5vw, 22px);
 
-  @media screen and (max-width: 1024px) {
-    display: none;
-    flex-direction: column;
-    align-items: flex-end;
-    overflow: scroll;
-    width: 100%;
-    gap: 0;
-
-    > * {
-      margin-right: 2vw;
-    }
+  > .headerBarButton:global(.active) {
+    --nav-background: var(--theme-semi-special-color);
+    color: var(--theme-accent-text);
   }
 }
 
 .headerBarButton {
-  border: none;
-  background-color: transparent;
-  color: var(--theme-light-color);
-  transition: scale 250ms;
+  @media (width > 1024px) {
+    @include button-highlight.hover;
+
+    background: var(--nav-background, transparent);
+  }
+
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--theme-muted-color);
   white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms, background-color 180ms;
+
+  span {
+    font-family: GeneralSans-Medium;
+    color: inherit;
+    font-size: 0.96rem;
+  }
 
   &:hover {
-    cursor: pointer;
+    --nav-background: var(--theme-semi-special-color);
+    color: var(--theme-accent-text);
   }
 }
 
-.whiteIcon {
-  color: var(--theme-light-color);
-  margin-right: 5vw;
+.menuButton,
+.themeSwitchContainerSmallDevices {
+  display: none;
+}
+
+.themeButton,
+.menuButton,
+.returnTopScrollContainer {
+  @include button-highlight.hover;
+
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--theme-border-strong);
+  border-radius: 12px;
+  color: var(--theme-accent-text);
+  background: var(--theme-dark-color);
+  cursor: pointer;
+  transition: border-color 180ms;
 
   &:hover {
-    cursor: pointer;
+    border-color: var(--theme-special-color);
+    background: var(--theme-semi-special-color);
   }
 }
 
-.headerBarBurgerMenuIcons {
+.themeButton > svg, .menuButton > svg {
+  width: 19px;
+  height: 19px;
+}
+
+.menuButton {
   display: none;
 }
 
-.headerBarBurgerMenuList {
-  display: none;
+.sunIcon {
+  display: var(--theme-sun);
+}
+
+.moonIcon {
+  display: var(--theme-moon);
 }
 
 .returnTopScrollContainer {
   position: fixed;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  bottom: 50px;
-  right: 50px;
-  width: 40px;
-  height: 40px;
-  background: radial-gradient(
-    var(--theme-dark-color),
-    var(--theme-semi-dark-color)
-  );
-  box-shadow: 0 20px 25px -5px rgba(90, 90, 90, 0.1),
-    0 8px 10px -6px hsla(0, 0%, 43%, 0.1);
-  border: 1px solid var(--theme-special-color);
-  z-index: 1;
-  border-radius: 8px;
-
-  &:hover {
-    cursor: pointer;
-    box-shadow: 0px 4px 3px var(--theme-semi-dark-color), 0px 8px 13px #ad8b611e,
-      0px 18px 23px rgba(0, 0, 0, 0.1);
-  }
-}
-
-.themeIcon {
-  color: var(--theme-special-color);
-  height: auto;
-  width: 30px;
-  padding: 5px;
-  margin: auto;
-  border-radius: 50%;
-  box-shadow: none;
-  transition: background-color 250ms;
-
-  &:hover {
-    cursor: pointer;
-    background-color: var(--theme-light-color);
-    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-  }
-}
-
-.headerBarBurgerMenuList {
-  display: none;
-}
-
-.returnTopScrollContainer {
-  position: fixed;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  bottom: 5vw;
-  right: 5vw;
-  width: 40px;
-  height: 40px;
-  background: radial-gradient(
-    var(--theme-dark-color),
-    var(--theme-semi-dark-color)
-  );
-  box-shadow: 0 20px 25px -5px rgba(90, 90, 90, 0.1),
-    0 8px 10px -6px hsla(0, 0%, 43%, 0.1);
-  z-index: 1;
-  border-radius: 8px;
-
-  &:hover {
-    cursor: pointer;
-    box-shadow: 0px 4px 3px var(--theme-semi-dark-color), 0px 8px 13px #ad8b611e,
-      0px 18px 23px rgba(0, 0, 0, 0.1);
-  }
-}
-
-.animatedAppears {
-  display: flex;
-  opacity: 0;
-  animation: appear 250ms ease-in-out forwards;
+  --offset: clamp(20px, 10px + 100vw / 48, 50px);
+  right: var(--offset);
+  bottom: var(--offset);
+  z-index: 10;
+  box-shadow: var(--theme-shadow);
+  animation: appear 180ms ease-out both;
 }
 
 @keyframes appear {
-  from {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.CvDownloadButton {
+  @include button-highlight.button;
+
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 11px 0 13px;
+  gap: 7px;
+  border-radius: 10px;
+  background: var(--theme-special-color);
+  color: var(--theme-on-accent);
+  font-family: GeneralSans-Medium, sans-serif;
+  font-weight: 600;
+
+  &:hover {
+    background: var(--theme-special-enhanced-color);
+  }
+
+  > svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+  }
+}
+
+@media (max-width: 1024px) {
+  :global(body):has(.headerBarMenuOpen) {
+    overflow: hidden;
+  }
+
+  .headerBarArea {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 66px 0fr;
+    align-items: stretch;
+    padding-inline: 5vw;
+
+    &:has(.headerBarMenuOpen) {
+      grid-template-rows: 66px 1fr;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: grid-template-rows 580ms cubic-bezier(0.215, 0.61, 0.355, 1);
+
+      &:has(.headerBarMenuOpen) {
+        // The sixth item finishes after five 90ms delays and its 400ms entrance.
+        transition: grid-template-rows 850ms ease;
+      }
+    }
+  }
+
+  .headerBarMain {
+    position: relative;
+    width: 100%;
+    min-height: 66px;
+  }
+
+  .headerBarButtonsEnsemble {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: hidden;
+    min-height: 0;
+    max-height: calc(100dvh - 66px);
+    gap: 0;
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    > :not(.themeSwitchContainer) {
+      flex-shrink: 0;
+      opacity: 0;
+      translate: min(36vw, 150px) 0;
+    }
+
+    > .CvDownloadButtonContainer {
+      align-self: flex-end;
+      padding: 10px 10px 16px;
+      background: linear-gradient(to right, transparent, var(--theme-special-color)) top / 100% 2px no-repeat;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity 580ms cubic-bezier(0.215, 0.61, 0.355, 1),
+        visibility 0s 580ms;
+
+      > :not(.themeSwitchContainer) {
+        transition:
+          translate 280ms ease var(--exit-delay),
+          opacity 280ms ease var(--exit-delay),
+          color 180ms, background-color 180ms;
+      }
+
+      // Five navigation links followed by the CV.
+      $rows: 6;
+      @for $row from 1 through $rows {
+        > :nth-child(#{$row}) {
+          --enter-delay: #{($row - 1) * 90ms};
+          --exit-delay: #{($rows - $row) * 55ms};
+        }
+      }
+    }
   }
-  to {
+
+  .headerBarMenuOpen {
+    overflow-y: auto;
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    > :not(.themeSwitchContainer) {
+      opacity: 1;
+      translate: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 320ms ease;
+
+      > :not(.themeSwitchContainer) {
+        transition:
+          translate 400ms ease var(--enter-delay),
+          opacity 400ms ease var(--enter-delay),
+          color 180ms, background-color 180ms;
+      }
+    }
   }
-}
 
-.animatedDisappears {
-  opacity: 1;
-  animation: disappear 250ms ease-in-out forwards;
-}
+  .headerBarButton {
+    width: 100%;
+    min-height: 46px;
+    justify-items: end;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
 
-@keyframes disappear {
-  from {
-    opacity: 1;
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      span {
+        transition: translate 240ms ease;
+      }
+
+      &:hover span {
+        translate: -6px 0;
+      }
+    }
+
+    span {
+      position: relative;
+      display: grid;
+      align-items: center;
+      align-self: stretch;
+      padding-inline: 10px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 2px;
+        background: linear-gradient(to right, transparent, currentColor);
+        color: var(--theme-special-color);
+        transform-origin: right;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition: transform 240ms ease, color 180ms ease;
+        }
+      }
+    }
   }
-  to {
-    opacity: 0;
+
+  .headerBarButton:is(:hover, :focus-visible) span::before,
+  .headerBarButtonsEnsemble > .headerBarButton:global(.active) span::before {
+    color: var(--theme-accent-text);
+    transform: scaleX(1.3);
   }
-}
 
-.themeSwitchContainer {
-  user-select: none;
-}
-
-.themeSwitchContainerSmallDevices {
-  display: none;
-  user-select: none;
-}
-
-@media screen and (max-width: 1024px) {
   .themeSwitchContainerSmallDevices {
     position: absolute;
-    display: unset;
-    left: calc(50vw - 20px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: block;
   }
 
   .themeSwitchContainer {
     display: none;
   }
 
-  .headerBarBurgerMenuIcons {
-    display: flex;
-  }
-
-  .headerBarArea {
-    max-height: 100vh;
-    flex-direction: column;
-    overflow-y: visible;
-  }
-
-  .headerBarButton {
-    padding: 15px;
-    border-top: 2px solid var(--theme-special-color);
-  }
-}
-
-@media screen and (max-width: 500px) {
-  .headerBarMain > h2 {
-    font-size: 2rem;
-  }
-}
-
-.CvDownloadButton {
-  display: flex;
-  gap: 0.5rem;
-  padding-top: 1px;
-  padding-left: 10px;
-  padding-right: 8px;
-  height: 36px;
-  border-radius: 10px;
-  align-items: center;
-  background-color: var(--theme-special-color);
-  border: 1px solid var(--theme-semi-dark-color);
-  text-shadow: 0px 4px 3px rgba(0, 0, 0, 0.151), 0px 8px 13px rgba(173, 139, 97, 0.062745098), 0px 18px 23px rgba(0, 0, 0, 0.041);
-  font-size: 1rem;
-  font-weight: bold;
-  color: var(--theme-dark-color);
-  font-family: Arial, Helvetica, sans-serif;
-
-  &:hover {
-    background-color: var(--theme-special-enhanced-color);
-    cursor: pointer;
-    border: 1px solid var(--theme-special-color);
-  }
-
-  > svg {
-    height: 65%;
-    width: auto;
-    aspect-ratio: 1;
-    stroke: var(--theme-dark-color);
-    padding-bottom: 3px;
-  }
-}
-
-.CvDownloadButtonContainer {
-  @media screen and (max-width: 1024px) {
-    padding: 15px 10px;
-    border-top: 2px solid var(--theme-special-color);
+  .menuButton {
+    display: grid;
   }
 }

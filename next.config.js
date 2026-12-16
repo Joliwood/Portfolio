@@ -1,15 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "github.com",
-        port: "",
-        pathname: "/Joliwood/**/*.*",
-      },
-    ],
+  logging: {
+    incomingRequests: { ignore: [/^\/api\/v1\/health\/?(?:\?|$)/] },
   },
   outputFileTracingRoot: process.cwd(),
 

@@ -1,43 +1,35 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link as ScrollLink } from "react-scroll";
 
+import useReducedMotion from "./useReducedMotion";
 import { headerBarStyles } from "#styles";
 import { TopAngle } from "#svg";
 
 const ReturnTopScroller = () => {
-  const [pageY, setPageY] = useState(null);
+  const [visible, setVisible] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const handleScroll = () => {
-      // @ts-expect-error TO FIX
-      setPageY(window.pageYOffset);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    const handleScroll = () => setVisible(window.scrollY > 200);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  if (!visible) return null;
 
   return (
     <ScrollLink
       to="homeArea"
-      spy
-      smooth
+      href="#homeArea"
+      aria-label="Retour en haut de page"
+      className={headerBarStyles.returnTopScrollContainer}
+      smooth={!reducedMotion}
       offset={-250}
       duration={500}
-      href="#home-area"
+      onClick={() => document.getElementById("contenu")?.focus({ preventScroll: true })}
     >
-      {/* Check si les espaces créé pas des soucis d'animation */}
-      <div
-        className={`
-        ${headerBarStyles.returnTopScrollContainer}
-        ${pageY && pageY > 200 ? headerBarStyles.animatedAppears : ""} 
-        ${pageY && pageY <= 200 ? headerBarStyles.animatedDisappears : ""}
-        `}
-      >
-        <TopAngle />
-      </div>
+      <TopAngle />
     </ScrollLink>
   );
 };

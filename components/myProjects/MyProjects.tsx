@@ -1,21 +1,51 @@
 import React, { useMemo, useState } from "react";
+import { FiCheck, FiChevronDown, FiLayers, FiRotateCcw } from "react-icons/fi";
 import Image from "next/image";
 
 import { MyProjectsData } from "../data";
 
+import { projectStates, technologyLabel } from "./projectLabels";
+import TechnologyIcon from "./TechnologyIcon";
 import DetailsProject from "./DetailsProject";
-import ProjectLink from "./ProjectButtonLink";
 
 import { myProjectsStyles } from "#styles";
 import { type ProjectType } from "#types";
 
-const reversedProjectsList = MyProjectsData.reverse();
+const reversedProjectsList = [...MyProjectsData].reverse();
+
+const technologyOptions = Array.from(
+  new Set(MyProjectsData.flatMap((project) => project.stacks)),
+  (id) => ({
+    id,
+    name: technologyLabel(id),
+  }),
+).sort((a, b) => a.name.localeCompare(b.name, "fr"));
 
 const MyProjects = () => {
+  const [statusFilter, setStatusFilter] = useState("");
+  const [technologies, setTechnologies] = useState<string[]>([]);
   const [selectedProject, setSelectedProject] = useState<ProjectType | null>(
     null,
   );
   const [showModal, setShowModal] = useState(false);
+  const hasFilters = statusFilter !== "" || technologies.length > 0;
+  const statusProjects = reversedProjectsList.filter(
+    (project) => !statusFilter || project.state === statusFilter,
+  );
+  const visibleProjects = statusProjects.filter((project) =>
+    technologies.every((id) => project.stacks.includes(id)),
+  );
+  const technologyCounts = technologyOptions.map(({ id, name }) => ({
+    id,
+    name,
+    count: visibleProjects.filter((project) => project.stacks.includes(id)).length,
+  }));
+  const projectCount = visibleProjects.length;
+
+  const resetFilters = () => {
+    setStatusFilter("");
+    setTechnologies([]);
+  };
 
   const openModal = (project: ProjectType) => {
     setSelectedProject(project);
@@ -34,7 +64,7 @@ const MyProjects = () => {
     return (
       <DetailsProject
         closeModal={closeModal}
-        imageUrl={selectedProject.gif ?? selectedProject.img}
+        imageUrl={selectedProject.preview ?? selectedProject.img}
         selectedProject={selectedProject}
         showModal={showModal}
       />
@@ -42,97 +72,170 @@ const MyProjects = () => {
   }, [selectedProject, showModal]);
 
   return (
-    <section className={myProjectsStyles.myProjectsArea} id="myProjectsArea" aria-label="Projets">
+    <section className={myProjectsStyles.myProjectsArea} id="myProjectsArea" tabIndex={-1} aria-label="Projets">
       <div className="separationEnsemble">
         <div className="separationbar" />
         <h2>Mes projets</h2>
         <div className="separationbar" />
       </div>
 
-      <div className={myProjectsStyles.myProjectsContainer}>
-        {reversedProjectsList.map((data) => (
-          <div key={data.title} data-aos="fade-up">
-            <div
-              className={myProjectsStyles.myProjectIndividualContainer}
-              style={{ position: "relative", overflow: "hidden" }}
+      <div className={myProjectsStyles.projectListing}>
+        <div
+          className={myProjectsStyles.projectFilters}
+          role="group"
+          aria-label="Filtres des projets"
+        >
+          <fieldset className={myProjectsStyles.projectFilter}>
+            <legend>Statut</legend>
+            <div className={myProjectsStyles.statusOptions}>
+              {Object.entries({ "": "Tous", ...projectStates }).map(([state, name]) => (
+                <label key={state}>
+                  <input
+                    type="radio"
+                    name="project-status"
+                    value={state}
+                    checked={statusFilter === state}
+                    onChange={() => setStatusFilter(state)}
+                  />
+                  <span>{name}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <button
+            type="button"
+            className={myProjectsStyles.technologyToggle}
+            popoverTarget="project-technologies"
+            data-active={technologies.length > 0}
+          >
+            <FiLayers aria-hidden="true" />
+            Technologies{technologies.length > 0 && ` (${technologies.length})`}
+            <FiChevronDown aria-hidden="true" />
+          </button>
+          <div
+            id="project-technologies"
+            popover="auto"
+            role="group"
+            aria-label="Technologies"
+            className={myProjectsStyles.technologies}
+          >
+            <button
+              type="button"
+              className={myProjectsStyles.clearTechnologies}
+              onClick={() => setTechnologies([])}
             >
-              {data.state === "DEPRECATED" && (
-                <div className={myProjectsStyles.deprecatedBanner}>
-                  <span className={myProjectsStyles.deprecatedText}>
-                    Déprécié
+              <FiRotateCcw aria-hidden="true" />
+              Toutes les technologies
+              <strong>{statusProjects.length}</strong>
+            </button>
+            <div className={myProjectsStyles.technologyGrid}>
+              {technologyCounts.map(({ id, name, count }) => (
+                <label key={id} title={name}>
+                  <input
+                    type="checkbox"
+                    aria-label={`${name}, ${count} projet${count > 1 ? "s" : ""}`}
+                    checked={technologies.includes(id)}
+                    onChange={(event) => {
+                      const checked = event.target.checked;
+                      setTechnologies((current) =>
+                        checked
+                          ? [...current, id]
+                          : current.filter((value) => value !== id),
+                      );
+                    }}
+                  />
+                  <span data-empty={count === 0}>
+                    <TechnologyIcon id={id} size={22} />
+                    <strong aria-hidden="true">{count}</strong>
+                    <FiCheck aria-hidden="true" />
                   </span>
-                </div>
-              )}
+                </label>
+              ))}
+            </div>
+          </div>
+          <button
+            type="button"
+            className={myProjectsStyles.projectFilterReset}
+            onClick={resetFilters}
+            disabled={!hasFilters}
+          >
+            <FiRotateCcw aria-hidden="true" /> Réinitialiser
+          </button>
+          <p role="status" className={myProjectsStyles.projectFilterCount}>
+            {projectCount} {projectCount > 1 ? "projets" : "projet"}
+          </p>
+        </div>
 
-              <div>
+        <div className={myProjectsStyles.myProjectsContainer}>
+          {projectCount === 0 && (
+            <div className={myProjectsStyles.emptyProjects}>
+              <p>Aucun projet ne correspond à ces filtres.</p>
+              <button
+                type="button"
+                className={myProjectsStyles.projectFilterReset}
+                onClick={statusProjects.length ? () => setTechnologies([]) : resetFilters}
+              >
+                <FiRotateCcw aria-hidden="true" />
+                {statusProjects.length ? "Effacer les technologies" : "Réinitialiser les filtres"}
+              </button>
+            </div>
+          )}
+          {visibleProjects.map((data) => (
+            <div key={data.title} data-aos="fade-up">
+              <article className={myProjectsStyles.myProjectIndividualContainer}>
                 <Image
                   src={data.img}
                   alt={data.imgTag}
                   title={data.imgTag}
                   width={500}
                   height={500}
+                  sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(50vw - 28px), (max-width: 1132px) calc(33.33vw - 27px), 351px"
                   className={myProjectsStyles.myProjectsPicture}
                 />
-
-                <div className={myProjectsStyles.projectGithubButtons}>
-                  {data.github &&
-                    (data.github === "Non disponible" ? (
-                      <h4 className="disabledButton">Github privé</h4>
-                    ) : (
-                      <a
-                        href={data.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                <div className={myProjectsStyles.projectCardBody}>
+                  <div>
+                    <div className={myProjectsStyles.projectCardHeading}>
+                      <h3 className={myProjectsStyles.myProjectsTitle}>
+                        {data.title}
+                      </h3>
+                      <span
+                        className={myProjectsStyles.projectState}
+                        data-state={data.state}
                       >
-                        <h4>Voir le Github</h4>
-                      </a>
-                    ))}
-                  {data.githubs &&
-                    data.githubs.map((github, index) =>
-                      github.link === "Non disponible" ? (
-                        <h4
-                          className="disabledButton"
-                          key={`${github.title}-${index}`}
-                        >
-                          Github privé
-                        </h4>
-                      ) : (
-                        <a
-                          href={github.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          key={`${github.title}-${index}`}
-                        >
-                          <h4>{github.title}</h4>
-                        </a>
-                      ),
-                    )}
-                  <ProjectLink selectedProject={data} />
-                  <button onClick={() => openModal(data)}>
-                    <h4>Détails</h4>
+                        {projectStates[data.state]}
+                      </span>
+                    </div>
+                    <p className={myProjectsStyles.projectSummary}>
+                      {data.summary}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className={myProjectsStyles.projectDetailsButton}
+                    aria-label={`Détails de ${data.title}`}
+                    aria-haspopup="dialog"
+                    onClick={() => openModal(data)}
+                  >
+                    Détails <span aria-hidden="true">↗</span>
                   </button>
                 </div>
-              </div>
-              <div>
-                <h3 className={myProjectsStyles.myProjectsTitle}>
-                  {data.title}
-                </h3>
-                <div className={myProjectsStyles.myProjectStacksContainer}>
-                  {data.stacks.map((stack) => (
-                    <Image
-                      src={`/images/competence/${stack}Logo.png`}
-                      alt={stack}
-                      title={stack}
-                      width={35}
-                      height={35}
-                      key={stack}
-                    />
-                  ))}
-                </div>
-              </div>
+                {data.stacks.length > 0 && (
+                  <ul
+                    className={myProjectsStyles.myProjectStacksContainer}
+                    aria-label="Technologies du projet"
+                    tabIndex={0}
+                  >
+                    {data.stacks.map((stack) => (
+                      <li key={stack}>
+                        <TechnologyIcon id={stack} size={16} labelled />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
       {projectModalJSX}
